@@ -1,0 +1,13 @@
+\babel@toc {french}{}\relax 
+\contentsline {section}{Introduction générale}{3}{Doc-Start}%
+\contentsline {section}{\numberline {1}Contexte du problème}{4}{section.1}%
+\contentsline {section}{\numberline {2}Analyse et identification}{5}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Identification des acteurs}{5}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Analyse de l'existant}{5}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Identification des besoins}{6}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}Interactions acteurs / système}{6}{subsection.2.4}%
+\contentsline {section}{\numberline {3}Justification de l'informatisation}{7}{section.3}%
+\contentsline {section}{\numberline {4}Fonctionnalités attendues}{7}{section.4}%
+\contentsline {section}{\numberline {5}Composants du système}{9}{section.5}%
+\contentsline {section}{\numberline {6}Rapports de gestion}{11}{section.6}%
+\contentsline {section}{Conclusion générale}{13}{section.6}%

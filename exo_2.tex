@@ -1,0 +1,536 @@
+\documentclass[12pt, a4paper]{article}
+
+%==================== PACKAGES ====================
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage[top=2.6cm,bottom=2.4cm,left=2.4cm,right=2.4cm,headheight=15pt]{geometry}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{indentfirst}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usetikzlibrary{calc}
+
+%==================== PALETTE ====================
+\definecolor{primary}{RGB}{34,76,92}
+\definecolor{accent}{RGB}{199,111,65}
+\definecolor{soft}{RGB}{74,124,137}
+\definecolor{dark}{RGB}{55,60,65}
+\definecolor{bg}{RGB}{249,246,240}
+
+\usepackage[colorlinks=true,linkcolor=primary,urlcolor=primary]{hyperref}
+\urlstyle{tt}
+\def\UrlBreaks{\do\/\do\.\do\-\do\_\do\=\do\&\do\%\do\?\do\~\do\,}
+
+%==================== LIENS LUCID ====================
+% \urldef lit les adresses telles quelles (les « % » ne sont pas des commentaires)
+\urldef{\lienCas}\url{https://lucid.app/lucidchart/15c42c2c-6a1c-45ae-8c54-8ffc2722dcc5/edit?viewport_loc=-735%2C-348%2C2911%2C1488%2C0_0&invitationId=inv_465364bb-7245-4dcf-9c6f-0ab8c921bc42}
+\urldef{\lienClasses}\url{https://lucid.app/lucidchart/15c42c2c-6a1c-45ae-8c54-8ffc2722dcc5/edit?viewport_loc=-822%2C555%2C3935%2C2011%2CQ_BSVcL3~M3R&invitationId=inv_465364bb-7245-4dcf-9c6f-0ab8c921bc42}
+\urldef{\lienSeq}\url{https://lucid.app/lucidchart/15c42c2c-6a1c-45ae-8c54-8ffc2722dcc5/edit?viewport_loc=-1134%2C225%2C3705%2C1894%2CRoCSXyoUeDCk&invitationId=inv_465364bb-7245-4dcf-9c6f-0ab8c921bc42}
+\urldef{\lienAppro}\url{https://lucid.app/lucidchart/acd083fd-b514-4cc0-a5ec-e311f91605c8/edit?viewport_loc=-1177%2C-460%2C2669%2C1364%2C0_0&invitationId=inv_1c55a35d-3823-4812-af71-43686498e48e}
+\urldef{\lienPaiement}\url{https://lucid.app/lucidchart/acd083fd-b514-4cc0-a5ec-e311f91605c8/edit?viewport_loc=-1177%2C-460%2C2669%2C1364%2C0_0&invitationId=inv_1c55a35d-3823-4812-af71-43686498e48e}
+\urldef{\lienCommande}\url{https://lucid.app/lucidchart/acd083fd-b514-4cc0-a5ec-e311f91605c8/edit?viewport_loc=-1177%2C-460%2C2669%2C1364%2C0_0&invitationId=inv_1c55a35d-3823-4812-af71-43686498e48e}
+\urldef{\lienComposants}\url{https://lucid.app/lucidchart/acd083fd-b514-4cc0-a5ec-e311f91605c8/edit?viewport_loc=-776%2C-7%2C2375%2C1214%2CyECSqvj8hPws&invitationId=inv_1c55a35d-3823-4812-af71-43686498e48e}
+\urldef{\lienDeploiement}\url{https://lucid.app/lucidchart/acd083fd-b514-4cc0-a5ec-e311f91605c8/edit?viewport_loc=-1081%2C-712%2C4367%2C2232%2Ct_DS4HmEg0DN&invitationId=inv_1c55a35d-3823-4812-af71-43686498e48e}
+
+%==================== PARAMÈTRES ====================
+\newcommand{\matiere}{Génie Logiciel}
+\newcommand{\theme}{Modélisation UML du dispositif de gestion informatisée d'AFRICA BUSINESS SARL}
+\newcommand{\niveau}{Livrable 2}
+\newcommand{\encadrant}{Dr. CAPO-CHICHI Gilbert}
+\newcommand{\anneeuniv}{2026--2027}
+\newcommand{\auteur}{BONOU Mahuna Justus}
+\newcommand{\incl}{\texttt{\textless\textless include\textgreater\textgreater}}
+
+%==================== LISTES ====================
+\setlist[itemize]{label=$\bullet$}
+
+%==================== TITRES ====================
+\titleformat{\section}
+{\Large\bfseries\color{primary}}
+{\textcolor{accent}{\thesection.}}
+{0.6em}
+{}
+[\vspace{0.3em}{\color{accent}\rule{\linewidth}{0.8pt}}]
+\titlespacing*{\section}{0pt}{2em}{0.8em}
+
+\titleformat{\subsection}
+{\large\bfseries\color{primary}}
+{\textcolor{accent}{\thesubsection}}
+{0.6em}
+{}
+\titlespacing*{\subsection}{0pt}{1.6em}{0.7em}
+
+\titleformat{name=\subsection,numberless}
+{\large\bfseries\color{primary}}
+{\textcolor{accent}{\rule[0.25ex]{0.5em}{0.5em}}}
+{0.5em}
+{}
+\titlespacing*{name=\subsection,numberless}{0pt}{1.6em}{0.7em}
+
+\titleformat{name=\section,numberless}
+{\Large\bfseries\color{primary}}
+{\textcolor{accent}{\rule[0.3ex]{0.6em}{0.6em}}}
+{0.6em}
+{}
+[\vspace{0.3em}{\color{accent}\rule{\linewidth}{0.8pt}}]
+\titlespacing*{name=\section,numberless}{0pt}{2em}{0.8em}
+
+%==================== EN-TÊTE / PIED ====================
+\pagestyle{fancy}
+\newcommand{\hfstyle}{%
+	\fancyhf{}
+	\fancyhead[L]{\color{soft}\footnotesize\scshape\matiere}
+	\fancyhead[R]{\color{dark}\footnotesize\itshape AFRICA BUSINESS SARL}
+	\fancyfoot[L]{\color{dark}\footnotesize UNSTIM\,--\,ENSGMM2}
+	\fancyfoot[C]{\color{primary}\small\textemdash\ \thepage\ \textemdash}
+	\fancyfoot[R]{\color{dark}\footnotesize\anneeuniv}
+	\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height 0.5pt\hfill}}
+	\renewcommand{\footrule}{\hbox to\headwidth{\color{soft!45}\leaders\hrule height 0.3pt\hfill}}
+	\renewcommand{\headrulewidth}{0.5pt}
+	\renewcommand{\footrulewidth}{0.3pt}}
+\hfstyle
+\fancypagestyle{plain}{\hfstyle}
+
+%==================== BOÎTES ====================
+\newtcolorbox{conclusionbox}{
+	enhanced, breakable, colback=bg, colframe=bg,
+	borderline west={3pt}{0pt}{accent},
+	boxrule=0pt, arc=3pt, left=10pt, right=10pt, top=8pt, bottom=8pt,
+	sharp corners=downhill
+}
+
+%==================== EMPLACEMENT DIAGRAMME + LIEN LUCID ====================
+% #1 = titre du diagramme, #2 = description courte, #3 = lien Lucid (macro \lien...)
+\newcommand{\diagramslots}[3]{%
+	\begin{tcolorbox}[enhanced, breakable, colback=bg, colframe=primary!70,
+		boxrule=0.6pt, arc=3pt, left=10pt, right=10pt, top=8pt, bottom=8pt]
+		{\color{primary}\bfseries #1}\\[3pt]
+		{\color{dark}\small #2}\\[6pt]
+		{\color{primary}\bfseries Lien Lucid :}\\
+		{\footnotesize #3}
+	\end{tcolorbox}%
+}
+
+%==================== LOGO SAFE ====================
+\newcommand{\safelogo}[1]{%
+	\IfFileExists{#1}{\includegraphics[height=1.8cm]{#1}}{\rule{0pt}{1.8cm}}}
+
+\setlength{\parskip}{0.2em}
+\setlength{\emergencystretch}{3em}
+
+%==================== PAGE DE GARDE ====================
+\newcommand{\pagedegarde}{%
+	\thispagestyle{empty}
+	\begin{tikzpicture}[remember picture, overlay]
+		\fill[primary] (current page.north west) rectangle ([yshift=-0.8cm]current page.north east);
+		\fill[accent]  ([yshift=-0.8cm]current page.north west) rectangle ([yshift=-0.95cm]current page.north east);
+		\fill[primary] (current page.south west) rectangle ([yshift=0.95cm]current page.south east);
+		\fill[accent]  ([yshift=0.95cm]current page.south west) rectangle ([yshift=1.10cm]current page.south east);
+	\end{tikzpicture}
+	\vspace*{0.9cm}
+	\noindent
+	\begin{minipage}[c]{0.48\textwidth}\raggedright
+		\safelogo{pictures/unstim.png}\par\vspace{2pt}
+		{\bfseries\small\textcolor{primary}{UNSTIM}}\par
+		{\scriptsize\textcolor{dark}{Université Nationale des Sciences, \newline Technologies, Ingénierie et Mathématiques}}
+	\end{minipage}\hfill
+	\begin{minipage}[c]{0.48\textwidth}\raggedleft
+		\safelogo{pictures/ensgmm.png}\par\vspace{2pt}
+		{\bfseries\small\textcolor{primary}{ENSGMM}}\par
+		{\scriptsize\textcolor{dark}{École Nationale Supérieure de Génie Mathématique et Modélisation}}
+	\end{minipage}
+	\vspace{1.5cm}
+	\begin{center}
+		{\Large\bfseries\textcolor{primary}{\matiere}}\par
+		\vspace{0.4cm}
+		{\color{accent}\rule{0.35cm}{0.35cm}}\hspace{0.3cm}{\color{soft}\rule{0.35cm}{0.35cm}}\hspace{0.3cm}{\color{primary}\rule{0.35cm}{0.35cm}}
+	\end{center}
+	\vspace{1.2cm}
+	\begin{center}
+		\begin{tcolorbox}[enhanced, colback=bg, colframe=primary, boxrule=0.7pt, arc=2pt,
+			left=15pt, right=15pt, top=12pt, bottom=12pt,
+			width=0.88\textwidth, halign=center]
+			{\color{dark}\itshape\small Thème}\\[10pt]
+			{\Large\bfseries\color{primary}\theme}
+		\end{tcolorbox}
+	\end{center}
+	\vspace{0.8cm}
+	\begin{center}
+		{\large\bfseries\textcolor{soft}{\niveau}}
+	\end{center}
+	\vfill
+	\begin{center}
+		{\color{dark}\small Sous la direction de}\\[4pt]
+		{\Large\bfseries\textcolor{primary}{\encadrant}}\\[0.7cm]
+		{\color{dark}\small Travail réalisé par}\\[4pt]
+		{\Large\bfseries\textcolor{primary}{\auteur}}\\[0.8cm]
+		{\color{dark}\small Année universitaire : \anneeuniv}
+	\end{center}
+	\vspace*{0.5cm}
+	\newpage
+}
+
+%==================== DOCUMENT ====================
+\begin{document}
+	
+	\pagenumbering{alph}
+	\pagedegarde
+	\pagenumbering{arabic}
+	
+	\tableofcontents
+	\newpage
+	
+	%==================== INTRODUCTION ====================
+	\section*{Introduction générale}
+	\addcontentsline{toc}{section}{Introduction générale}
+	
+	Ce document constitue le \textbf{Livrable 2} du projet d'informatisation
+	d'AFRICA BUSINESS SARL. Après l'analyse fonctionnelle (Livrable 1), il
+	formalise graphiquement les besoins identifiés à travers six types de
+	diagrammes UML : cas d'utilisation, classes, séquence, activité,
+	composants et déploiement. Chaque diagramme est accompagné d'une
+	explication détaillée et d'un lien de redirection vers l'espace Lucid
+	où il a été réalisé.
+	
+	L'objectif de ce livrable est de fournir une représentation visuelle et
+	structurelle du système, servant de base à la conception de la base de
+	données (Livrable 3) et au développement de l'application.
+	
+	\newpage
+	
+	%==================== 1. CAS D'UTILISATION ====================
+	\section{Diagramme de cas d'utilisation}
+	
+	\subsection{Rôle du diagramme}
+	
+	Le diagramme de cas d'utilisation met en évidence les interactions entre
+	les acteurs et le système. Il permet de répondre à la question :
+	\emph{qui fait quoi dans le système ?} Il sert de référence pour
+	délimiter le périmètre fonctionnel et pour valider la compréhension des
+	besoins avec la direction.
+	
+	\subsection{Acteurs identifiés}
+	
+	Les acteurs du système se répartissent en deux catégories : les
+	\emph{acteurs humains}, utilisateurs directs de l'application, et
+	l'\emph{administrateur technique}, responsable de la base de données.
+	
+	\begin{itemize}[leftmargin=1.5em, itemsep=2pt, topsep=3pt]
+		\item \textbf{Directeur Général} : consulte les rapports stratégiques ;
+		\item \textbf{Commercial} : gère les clients, enregistre les ventes
+		et génère les factures ;
+		\item \textbf{Magasinier} : gère les produits et les stocks ;
+		\item \textbf{Agent Achats} : gère les fournisseurs et les commandes ;
+		\item \textbf{Comptable} : enregistre les paiements et suit les
+		statuts de facture ;
+		\item \textbf{Gestionnaire RH} : gère les employés et les comptes
+		utilisateurs ;
+		\item \textbf{Administrateur BD} : administre la base de données.
+	\end{itemize}
+	
+	\subsection{Cas d'utilisation et relations}
+	
+	Les cas d'utilisation couvrent l'ensemble des fonctionnalités attendues :
+	s'authentifier, gérer les clients, consulter les produits et tarifs,
+	enregistrer une vente, contrôler et déduire le stock, générer et
+	consulter les factures, enregistrer un paiement, consulter les rapports
+	de vente, gérer les sauvegardes et restaurations, vérifier l'intégrité
+	des données, gérer les utilisateurs et l'audit.
+	
+	Deux relations UML structurent le diagramme :
+	\begin{itemize}[leftmargin=1.5em, itemsep=2pt, topsep=3pt]
+		\item \incl{} : « Enregistrer une vente » inclut
+		obligatoirement « Contrôler et déduire le stock » et « Générer et
+		consulter les factures ». De même, « Enregistrer un paiement »
+		inclut « Générer et consulter les factures ». Enfin, « Gérer les
+		sauvegardes et restaurations » inclut « Vérifier l'intégrité des
+		données ».
+		\item Les relations d'association simples relient chaque acteur à
+		ses cas d'utilisation.
+	\end{itemize}
+	
+	\subsection{Lien vers le diagramme Lucid}
+	
+	\diagramslots
+	{Diagramme de cas d'utilisation}
+	{Vue d'ensemble des acteurs et des cas d'utilisation du système de gestion commerciale.}
+	{\lienCas}
+	
+	%==================== 2. CLASSES ====================
+	\section{Diagramme de classes}
+	
+	\subsection{Rôle du diagramme}
+	
+	Le diagramme de classes structure les données et les responsabilités du
+	système. Il identifie les entités métier, leurs attributs, leurs
+	méthodes et les relations qui les unissent. C'est le diagramme qui
+	servira directement de base à la conception de la base de données
+	(Livrable 3).
+	
+	\subsection{Classes identifiées}
+	
+	Douze classes structurent le système :
+	
+	\begin{itemize}[leftmargin=1.5em, itemsep=2pt, topsep=3pt]
+		\item \textbf{Service} : id, nom, responsabilité ;
+		\item \textbf{Employé} : id, nom, prénom, adresse, téléphone, fonction ;
+		\item \textbf{Utilisateur} : id, login, mot de passe, rôle, actif ;
+		\item \textbf{Client} : id, nom, prénom, adresse, téléphone, email ;
+		\item \textbf{Fournisseur} : id, nom, adresse, téléphone, email ;
+		\item \textbf{Produit} : id, désignation, prix achat, prix vente, stock, seuil alerte ;
+		\item \textbf{Vente} : id, date ;
+		\item \textbf{LigneVente} : quantité, prix unitaire ;
+		\item \textbf{Facture} : id, numéro, date, montant total, statut ;
+		\item \textbf{Paiement} : id, date, montant, mode ;
+		\item \textbf{CommandeFournisseur} : id, date, statut ;
+		\item \textbf{LigneCommande} : quantité, prix unitaire.
+	\end{itemize}
+	
+	\subsection{Relations et compositions}
+	
+	Les relations principales sont les suivantes :
+	\begin{itemize}[leftmargin=1.5em, itemsep=2pt, topsep=3pt]
+		\item un \textbf{Service} contient plusieurs \textbf{Employés} (1,n) ;
+		\item un \textbf{Employé} possède un \textbf{Utilisateur} (0,1) ;
+		\item un \textbf{Client} effectue plusieurs \textbf{Ventes} (1,n) ;
+		\item un \textbf{Employé} réalise plusieurs \textbf{Ventes} (1,n) ;
+		\item une \textbf{Vente} contient plusieurs \textbf{Lignes de vente} (composition) ;
+		\item un \textbf{Produit} apparaît dans plusieurs \textbf{Lignes de vente} ;
+		\item une \textbf{Vente} génère une \textbf{Facture} (1,1) ;
+		\item une \textbf{Facture} contient plusieurs \textbf{Paiements} (composition) ;
+		\item un \textbf{Fournisseur} approvisionne plusieurs \textbf{Produits} ;
+		\item un \textbf{Fournisseur} reçoit plusieurs \textbf{Commandes fournisseur} ;
+		\item une \textbf{Commande fournisseur} contient plusieurs \textbf{Lignes de commande} (composition) ;
+		\item un \textbf{Produit} apparaît dans plusieurs \textbf{Lignes de commande}.
+	\end{itemize}
+	
+	Les compositions principales sont : \texttt{Vente *-- LigneVente},
+	\texttt{Facture *-- Paiement}, \texttt{CommandeFournisseur *-- LigneCommande}.
+	
+	\subsection{Lien vers le diagramme Lucid}
+	
+	\diagramslots
+	{Diagramme de classes}
+	{Structure des entités métier, attributs, méthodes et relations du système.}
+	{\lienClasses}
+	
+	%==================== 3. SÉQUENCE ====================
+	\section{Diagramme de séquence}
+	
+	\subsection{Rôle du diagramme}
+	
+	Le diagramme de séquence détaille le scénario chronologique d'une
+	interaction entre les acteurs et le système. Il montre l'ordre des
+	messages échangés entre les objets, et permet de vérifier que le
+	traitement des opérations respecte les règles métier.
+	
+	\subsection{Scénario représenté}
+	
+	Le scénario retenu est l'enregistrement d'une vente. Un client se
+	présente dans l'entreprise pour acheter trois ordinateurs et des souris.
+	Le commercial effectue les opérations suivantes : se connecter à
+	l'application, rechercher le client, sélectionner les produits, saisir
+	la quantité. Le dispositif vérifie la quantité et le stock, le
+	commercial valide la vente, le dispositif l'enregistre, met à jour le
+	stock et génère la facture.
+	
+	\subsection{Participants}
+	
+	Six participants interviennent dans ce scénario :
+	\begin{itemize}[leftmargin=1.5em, itemsep=2pt, topsep=3pt]
+		\item \textbf{Commercial} : acteur initiateur ;
+		\item \textbf{Interface de vente} : point d'entrée des actions ;
+		\item \textbf{Gestionnaire de compte} : vérifie l'authentification ;
+		\item \textbf{Service de vente} : orchestre le traitement métier ;
+		\item \textbf{Service de facturation} : génère la facture ;
+		\item \textbf{Base de données} : stocke et restitue les données.
+	\end{itemize}
+	
+	\subsection{Déroulement}
+	
+	Le scénario se déroule en quatre phases :
+	\begin{enumerate}[leftmargin=1.5em, itemsep=2pt, topsep=3pt]
+		\item \textbf{Authentification} : le commercial saisit ses
+		identifiants ; le gestionnaire de compte vérifie dans la base ; la
+		session est validée.
+		\item \textbf{Recherche du client} : le commercial recherche le
+		client ; la base renvoie la fiche.
+		\item \textbf{Sélection des produits et vérification du stock} : le
+		commercial sélectionne les produits et saisit les quantités ; le
+		service de vente vérifie le stock dans la base ; le stock est
+		suffisant.
+		\item \textbf{Validation et facturation} : le commercial valide la
+		vente ; le service de vente enregistre la vente, met à jour le
+		stock, et le service de facturation génère la facture, qui est
+		enregistrée dans la base. Le commercial reçoit une confirmation.
+	\end{enumerate}
+	
+	\subsection{Lien vers le diagramme Lucid}
+	
+	\diagramslots
+	{Diagramme de séquence}
+	{Enregistrement d'une vente avec authentification, vérification du stock et génération de facture.}
+	{\lienSeq}
+	
+	%==================== 4. ACTIVITÉ ====================
+	\section{Diagrammes d'activité}
+	
+	\subsection{Rôle des diagrammes}
+	
+	Les diagrammes d'activité représentent le flux de contrôle des
+	traitements métier. Ils montrent les étapes, les décisions et les
+	chemins alternatifs d'un processus. Trois processus sont modélisés :
+	l'approvisionnement des produits, l'enregistrement d'un paiement et la
+	gestion d'une commande fournisseur.
+	
+	\subsection{Approvisionnement des produits}
+	
+	Le flux d'approvisionnement commence par la consultation du niveau de
+	stock. Si le stock est supérieur au seuil d'alerte, aucune action n'est
+	engagée. Sinon, une demande d'achat est créée, un fournisseur est
+	sélectionné, une commande fournisseur est établie et envoyée. À la
+	réception de la marchandise, un contrôle de conformité est effectué :
+	si la marchandise est conforme, le stock est mis à jour et la commande
+	est clôturée ; sinon, la marchandise est retournée ou une réclamation
+	est adressée au fournisseur.
+	
+	\diagramslots
+	{Diagramme d'activité — Approvisionnement}
+	{Flux d'approvisionnement des produits avec contrôle de conformité.}
+	{\lienAppro}
+	
+	\subsection{Enregistrement d'un paiement}
+	
+	Le flux d'enregistrement d'un paiement commence par la recherche de la
+	facture et la vérification du solde restant. Si le solde est nul, la
+	facture est déjà soldée. Sinon, le montant et le mode de paiement sont
+	saisis, le paiement est enregistré, le statut de la facture est mis à
+	jour (PAYÉE si le total payé couvre le montant, PARTIELLE sinon), et un
+	reçu est généré.
+	
+	\subsection{Gestion d'une commande fournisseur}
+	
+	Le flux de gestion d'une commande fournisseur commence par la sélection
+	d'un fournisseur, l'ajout des produits et des quantités, la validation
+	de la commande, sa transmission au fournisseur, le suivi de son état
+	(EN\_COURS), la réception de la livraison et le contrôle de conformité.
+	Si la livraison est conforme, l'entrée en stock est enregistrée et le
+	statut passe à REÇUE ; sinon, le statut passe à ANNULÉE ou un litige
+	est ouvert. La commande est enfin clôturée.
+	
+	%==================== 5. COMPOSANTS ====================
+	\section{Diagramme de composants}
+	
+	\subsection{Rôle du diagramme}
+	
+	Le diagramme de composants présente l'architecture logicielle du
+	système. Il identifie les modules fonctionnels, leurs interfaces et
+	leurs dépendances. Il sert de base à l'organisation du code et à la
+	planification du développement.
+	
+	\subsection{Composants identifiés}
+	
+	Sept composants structurent l'application :
+	\begin{itemize}[leftmargin=1.5em, itemsep=2pt, topsep=3pt]
+		\item \textbf{Interface utilisateur} : point d'entrée pour tous les
+		acteurs ;
+		\item \textbf{Module Gestion Clients} : CRUD des clients ;
+		\item \textbf{Module Gestion Ventes} : enregistrement des ventes ;
+		\item \textbf{Module Gestion Stocks} : suivi des produits et des
+		quantités ;
+		\item \textbf{Module Facturation} : génération et consultation des
+		factures ;
+		\item \textbf{Module Comptabilité} : enregistrement des paiements et
+		suivi des statuts ;
+		\item \textbf{Base de données MySQL} : stockage centralisé.
+	\end{itemize}
+	
+	\subsection{Dépendances}
+	
+	L'interface utilisateur est reliée à tous les modules métier. Chaque
+	module métier est relié à la base de données. Le module Gestion Ventes
+	génère une facture via le module Facturation. Le module Comptabilité
+	gère les paiements via le module Facturation.
+	
+	\diagramslots
+	{Diagramme de composants}
+	{Architecture logicielle : interface, modules métier et base de données.}
+	{\lienComposants}
+	
+	%==================== 6. DÉPLOIEMENT ====================
+	\section{Diagramme de déploiement}
+	
+	\subsection{Rôle du diagramme}
+	
+	Le diagramme de déploiement présente l'architecture physique du
+	système : les équipements, les serveurs et les liens réseau nécessaires
+	au fonctionnement du dispositif. Il répond à la question : \emph{sur
+		quels équipements le système sera-t-il déployé ?}
+	
+	\subsection{Équipements identifiés}
+	
+	\begin{itemize}[leftmargin=1.5em, itemsep=2pt, topsep=3pt]
+		\item \textbf{Postes clients} (Commercial, Magasin, Comptable) :
+		navigateur web ;
+		\item \textbf{Serveur applicatif} : héberge l'application métier et
+		la logique de traitement ;
+		\item \textbf{Serveur base de données} : MySQL 8 ;
+		\item \textbf{Imprimante réseau} : impression des factures ;
+		\item \textbf{Réseau local / Internet} : relie les postes aux
+		serveurs.
+	\end{itemize}
+	
+	\subsection{Liens réseau}
+	
+	Les trois postes clients sont connectés au réseau. Le réseau est
+	connecté au serveur applicatif. Le serveur applicatif est connecté au
+	serveur de base de données. Le poste comptable est connecté à
+	l'imprimante réseau.
+	
+	\diagramslots
+	{Diagramme de déploiement}
+	{Architecture physique : postes clients, serveurs et imprimante réseau.}
+	{\lienDeploiement}
+	
+	\newpage
+	
+	%==================== CONCLUSION ====================
+	\section*{Conclusion générale}
+	\addcontentsline{toc}{section}{Conclusion générale}
+	
+	Ce livrable a formalisé graphiquement les besoins identifiés dans le
+	Livrable 1, à travers six types de diagrammes UML : cas d'utilisation,
+	classes, séquence, activité, composants et déploiement. Chaque
+	diagramme a été expliqué et accompagné d'un lien de redirection vers
+	l'espace Lucid où il a été réalisé.
+	
+	\begin{conclusionbox}
+		\textbf{\textcolor{primary}{Synthèse du Livrable 2.}}
+		\begin{itemize}[leftmargin=1.5em, itemsep=2pt, topsep=3pt]
+			\item \textbf{Cas d'utilisation} : 7 acteurs, 11 cas d'utilisation,
+			relations \incl{} formalisées.
+			\item \textbf{Classes} : 12 classes, attributs et méthodes,
+			relations et compositions identifiées.
+			\item \textbf{Séquence} : scénario d'enregistrement d'une vente
+			avec 6 participants et 4 phases.
+			\item \textbf{Activité} : 3 processus modélisés
+			(approvisionnement, paiement, commande fournisseur).
+			\item \textbf{Composants} : 7 composants et leurs dépendances.
+			\item \textbf{Déploiement} : postes clients, serveurs et
+			imprimante réseau.
+		\end{itemize}
+	\end{conclusionbox}
+	
+	Ce livrable constitue la référence visuelle et structurelle pour la
+	conception de la base de données (Livrable 3) et pour le développement
+	de l'application. Les diagrammes, réalisés dans Lucid, sont accessibles
+	via les liens fournis dans chaque section.
+	
+\end{document}

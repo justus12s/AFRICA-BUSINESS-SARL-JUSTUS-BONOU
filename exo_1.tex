@@ -1,0 +1,468 @@
+\documentclass[12pt, a4paper]{article}
+
+%==================== PACKAGES ====================
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage[top=2.6cm,bottom=2.4cm,left=2.4cm,right=2.4cm,headheight=15pt]{geometry}
+\usepackage{microtype}
+\usepackage{makecell}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{indentfirst}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{etoolbox}
+\usepackage{float}
+\usetikzlibrary{calc,positioning,babel}
+
+%==================== PALETTE ====================
+\definecolor{primary}{RGB}{34,76,92}
+\definecolor{accent}{RGB}{199,111,65}
+\definecolor{soft}{RGB}{74,124,137}
+\definecolor{dark}{RGB}{55,60,65}
+\definecolor{bg}{RGB}{249,246,240}
+\definecolor{rowalt}{RGB}{237,243,242}
+\definecolor{shadow}{RGB}{210,205,195}
+
+% hyperref chargé en dernier, après la définition des couleurs
+\usepackage[colorlinks=true,linkcolor=primary,urlcolor=primary]{hyperref}
+
+%==================== PARAMÈTRES ====================
+\newcommand{\matiere}{Génie Logiciel}
+\newcommand{\theme}{Analyse fonctionnelle du dispositif de gestion informatisée d'AFRICA BUSINESS SARL}
+\newcommand{\niveau}{Livrable 1}
+\newcommand{\encadrant}{Dr. CAPO-CHICHI Gilbert}
+\newcommand{\anneeuniv}{2026--2027}
+\newcommand{\auteur}{BONOU Mahuna Justus}
+
+%==================== LISTES ====================
+\setlist[itemize]{label=$\bullet$}
+
+%==================== TITRES ====================
+\titleformat{\section}
+{\Large\bfseries\color{primary}}
+{\textcolor{accent}{\thesection.}}
+{0.6em}
+{}
+[\vspace{0.3em}{\color{accent}\rule{\linewidth}{0.8pt}}]
+\titlespacing*{\section}{0pt}{2em}{0.8em}
+
+\titleformat{\subsection}
+{\large\bfseries\color{primary}}
+{\textcolor{accent}{\thesubsection}}
+{0.6em}
+{}
+\titlespacing*{\subsection}{0pt}{1.6em}{0.7em}
+
+\titleformat{name=\subsection,numberless}
+{\large\bfseries\color{primary}}
+{\textcolor{accent}{\rule[0.25ex]{0.5em}{0.5em}}}
+{0.5em}
+{}
+\titlespacing*{name=\subsection,numberless}{0pt}{1.6em}{0.7em}
+
+\titleformat{name=\section,numberless}
+{\Large\bfseries\color{primary}}
+{\textcolor{accent}{\rule[0.3ex]{0.6em}{0.6em}}}
+{0.6em}
+{}
+[\vspace{0.3em}{\color{accent}\rule{\linewidth}{0.8pt}}]
+\titlespacing*{name=\section,numberless}{0pt}{2em}{0.8em}
+
+%==================== EN-TÊTE / PIED ====================
+\pagestyle{fancy}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\ \ #1}}
+\providecommand{\subsectionmark}[1]{}
+\renewcommand{\subsectionmark}[1]{}
+\newcommand{\hfstyle}{%
+	\fancyhf{}
+	\fancyhead[L]{\color{soft}\footnotesize\scshape\matiere}
+	\fancyhead[R]{\color{dark}\footnotesize\itshape AFRICA BUSINESS SARL}
+	\fancyfoot[L]{\color{dark}\footnotesize UNSTIM\,--\,ENSGMM2}
+	\fancyfoot[C]{\color{primary}\small\textemdash\ \thepage\ \textemdash}
+	\fancyfoot[R]{\color{dark}\footnotesize\anneeuniv}
+	\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height 0.5pt\hfill}}
+	\renewcommand{\footrule}{\hbox to\headwidth{\color{soft!45}\leaders\hrule height 0.3pt\hfill}}
+	\renewcommand{\headrulewidth}{0.5pt}
+	\renewcommand{\footrulewidth}{0.3pt}}
+\hfstyle
+\fancypagestyle{plain}{\hfstyle}
+
+%==================== TABLEAUX ====================
+\renewcommand{\arraystretch}{1.35}
+\newcommand{\hcell}[1]{\textcolor{white}{\textbf{#1}}}
+\arrayrulecolor{primary!35}
+\setlength{\arrayrulewidth}{0.5pt}
+\newcommand{\tablestyle}{\small\rowcolors{2}{rowalt}{white}}
+
+%==================== BOÎTES ====================
+\newtcolorbox{conclusionbox}{
+	enhanced, breakable, colback=bg, colframe=bg,
+	borderline west={3pt}{0pt}{accent},
+	boxrule=0pt, arc=3pt, left=10pt, right=10pt, top=8pt, bottom=8pt,
+	sharp corners=downhill
+}
+\newcommand{\stepbox}[2]{%
+	\begin{tcolorbox}[enhanced, breakable, colback=bg, colframe=bg, boxrule=0pt,
+		borderline west={3.5pt}{0pt}{primary}, arc=2pt, left=10pt, right=8pt, top=4pt, bottom=4pt,
+		before skip=5pt, after skip=5pt]
+		\textbf{\textcolor{primary}{#1}}\,#2
+	\end{tcolorbox}%
+}
+
+% Insertion d'image sans erreur si le fichier est absent
+\newcommand{\safelogo}[1]{%
+	\IfFileExists{#1}{\includegraphics[height=1.8cm]{#1}}{\rule{0pt}{1.8cm}}}
+
+\setlength{\parskip}{0.2em}
+\setlength{\emergencystretch}{3em}
+
+%==================== PAGE DE GARDE ====================
+\newcommand{\pagedegarde}{%
+	\thispagestyle{empty}
+	\begin{tikzpicture}[remember picture, overlay]
+		\fill[primary] (current page.north west) rectangle ([yshift=-0.8cm]current page.north east);
+		\fill[accent]  ([yshift=-0.8cm]current page.north west) rectangle ([yshift=-0.95cm]current page.north east);
+		\fill[primary] (current page.south west) rectangle ([yshift=0.95cm]current page.south east);
+		\fill[accent]  ([yshift=0.95cm]current page.south west) rectangle ([yshift=1.10cm]current page.south east);
+	\end{tikzpicture}
+	\vspace*{0.9cm}
+	\noindent
+	\begin{minipage}[c]{0.48\textwidth}\raggedright
+		\safelogo{pictures/unstim.png}\par\vspace{2pt}
+		{\bfseries\small\textcolor{primary}{UNSTIM}}\par
+		{\scriptsize\textcolor{dark}{Université Nationale des Sciences, \newline Technologies, Ingénierie et Mathématiques}}
+	\end{minipage}\hfill
+	\begin{minipage}[c]{0.48\textwidth}\raggedleft
+		\safelogo{pictures/ensgmm.png}\par\vspace{2pt}
+		{\bfseries\small\textcolor{primary}{ENSGMM}}\par
+		{\scriptsize\textcolor{dark}{École Nationale Supérieure de Génie Mathématique et Modélisation}}
+	\end{minipage}
+	\vspace{1.5cm}
+	\begin{center}
+		{\Large\bfseries\textcolor{primary}{\matiere}}\par
+		\vspace{0.4cm}
+		{\color{accent}\rule{0.35cm}{0.35cm}}\hspace{0.3cm}{\color{soft}\rule{0.35cm}{0.35cm}}\hspace{0.3cm}{\color{primary}\rule{0.35cm}{0.35cm}}
+	\end{center}
+	\vspace{1.2cm}
+	\begin{center}
+		\begin{tcolorbox}[enhanced, colback=bg, colframe=primary, boxrule=0.7pt, arc=2pt,
+			left=15pt, right=15pt, top=12pt, bottom=12pt,
+			width=0.88\textwidth, halign=center]
+			{\color{dark}\itshape\small Thème}\\[10pt]
+			{\Large\bfseries\color{primary}\theme}
+		\end{tcolorbox}
+	\end{center}
+	\vspace{0.8cm}
+	\begin{center}
+		{\large\bfseries\textcolor{soft}{\niveau}}
+	\end{center}
+	\vfill
+	\begin{center}
+		{\color{dark}\small Sous la direction de}\\[4pt]
+		{\Large\bfseries\textcolor{primary}{\encadrant}}\\[0.7cm]
+		{\color{dark}\small Travail réalisé par}\\[4pt]
+		{\Large\bfseries\textcolor{primary}{\auteur}}\\[0.8cm]
+		{\color{dark}\small Année universitaire : \anneeuniv}
+	\end{center}
+	\vspace*{0.5cm}
+	\newpage
+}
+
+%==================== DOCUMENT ====================
+\begin{document}
+	
+	% la page de garde porte une numérotation à part pour éviter un doublon « page 1 »
+	\pagenumbering{alph}
+	\pagedegarde
+	\pagenumbering{arabic}
+	
+	\tableofcontents
+	\newpage
+	
+	\listoftables
+	\newpage
+	
+	%==================== INTRODUCTION GÉNÉRALE ====================
+	\section*{Introduction générale}
+	\addcontentsline{toc}{section}{Introduction générale}
+	
+	AFRICA BUSINESS SARL est une entreprise commerciale spécialisée dans la vente de matériel informatique et d'outils bureautiques. L'ensemble de ses activités est aujourd'hui géré à l'aide d'un cahier et de fichiers Excel, méthode artisanale qui engendre des pertes d'informations, des erreurs de saisie et une absence totale de visibilité financière. Consciente des risques encourus, la direction a décidé de faire appel à une solution informatique intégrée. Le présent document constitue le \textbf{Livrable 1} de ce projet : le document d'analyse fonctionnelle. Il sert de socle à la modélisation UML et à la conception de la base de données.
+	
+	\subsection*{Problématique}
+	Comment centraliser, fiabiliser et sécuriser la gestion des activités d'AFRICA BUSINESS SARL, afin de disposer en temps réel d'une situation fiable des clients, des stocks, des ventes et de la trésorerie, sans plus dépendre d'une méthode artisanale source d'erreurs et de pertes ?
+	
+	\subsection*{Objectifs}
+	\textbf{Objectif général} : concevoir un dispositif informatique intégré permettant de gérer l'ensemble des activités de l'entreprise, depuis l'analyse des besoins jusqu'à l'administration de la base de données.
+	
+	\textbf{Objectifs spécifiques} :
+	\begin{itemize}[leftmargin=1.5em]
+		\item analyser les besoins et identifier les acteurs et leurs responsabilités ;
+		\item formaliser les fonctionnalités attendues et les informations à enregistrer ;
+		\item préciser les opérations et les rapports de gestion attendus ;
+		\item identifier les composants du système et décrire un scénario d'utilisation concret ;
+		\item préparer la modélisation UML (cas d'utilisation, classes, séquence, activité, composants) ;
+		\item servir de référence à la conception et à l'administration de la base de données MySQL.
+	\end{itemize}
+	
+	\newpage
+	
+	%==================== 1. CONTEXTE ====================
+	\Needspace{14\baselineskip}
+	\section{Contexte du problème}
+	
+	AFRICA BUSINESS SARL est une entreprise commerciale spécialisée dans la vente de matériel informatique et d'outils bureautiques. Elle est organisée autour de six services complémentaires : la \textbf{Direction Générale} qui supervise l'ensemble, le \textbf{Commercial} qui gère les clients et les ventes, les \textbf{Achats} qui assurent l'approvisionnement en marchandises, le \textbf{Magasin} qui gère les produits et les stocks, la \textbf{Comptabilité} qui suit les paiements et les recettes, et les \textbf{Ressources Humaines} qui gèrent les employés. L'entreprise emploie plusieurs agents, chacun doté d'un nom, de prénoms, d'un identifiant, d'une adresse, d'un numéro de téléphone et d'une fonction.
+	
+	Les clients peuvent acheter plusieurs produits ; une vente peut concerner plusieurs produits et donne lieu à une facture. Les produits sont approvisionnés auprès de fournisseurs et le responsable du magasin doit connaître à tout moment la quantité disponible en stock. Ces règles de gestion, simples en apparence, imposent une coordination étroite entre les services : une vente déclenche une facture, une facture déclenche un paiement, un paiement alimente la trésorerie, un mouvement de stock impacte les achats. Or, aujourd'hui, aucune de ces interactions n'est formalisée.
+	
+	Actuellement, l'entreprise utilise un cahier et des fichiers Excel pour gérer ses activités. Cette méthode artisanale entraîne plusieurs difficultés récurrentes : les informations sur les clients sont parfois perdues ; le suivi des produits en stock est difficile ; les ventes ne sont pas toujours correctement enregistrées ; les factures sont établies manuellement ; il est difficile de connaître les recettes journalières et mensuelles ; les responsables ne disposent pas d'une situation financière actualisée ; et plusieurs employés peuvent enregistrer les mêmes informations, créant des doublons et des incohérences. Chaque difficulté prise isolément paraît mineure, mais leur accumulation fragilise la fiabilité de toute la gestion.
+	
+	Le recours à un cahier et à des fichiers Excel présente une limite structurelle : il n'offre ni contrôle d'intégrité, ni historique fiable, ni gestion des droits, ni production automatisée de rapports. Les informations sont dispersées entre plusieurs supports et plusieurs mains, sans source unique de vérité. Une vente peut être saisie deux fois, une facture peut ne pas correspondre à une vente enregistrée, un stock peut être erroné. Dans un contexte commercial où la réactivité et la confiance sont déterminantes, ces défauts deviennent un handicap concurrentiel majeur.
+	
+	C'est dans ce contexte que la direction a décidé de mettre en place une application numérique permettant de gérer les différentes activités. L'objectif est de concevoir un dispositif de gestion informatique intégré, depuis l'analyse des besoins jusqu'à la création et l'administration de la base de données. Ce dispositif doit garantir la fiabilité des données, la traçabilité des opérations, la sécurité des accès et la disponibilité, en temps réel, des états de gestion nécessaires au pilotage de l'entreprise.
+	
+	%==================== 2. ANALYSE ====================
+	\Needspace{14\baselineskip}
+	\section{Analyse et identification}
+	
+	\Needspace{9\baselineskip}
+	\subsection{Identification des acteurs}
+	Les acteurs du système se répartissent en deux catégories : les \emph{acteurs humains}, utilisateurs directs de l'application, et l'\emph{administrateur technique}, responsable de la base de données. Le tableau~\ref{tab:acteurs} les recense avec leur service de rattachement et leur rôle dans le système.
+	
+	\begin{table}[H]
+		\centering
+		\tablestyle
+		\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3cm}|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}X|}
+			\hline
+			\rowcolor{primary}
+			\hcell{Acteur} & \hcell{Service} & \hcell{Rôle dans le système} \\
+			\hline
+			\textbf{Directeur Général} & Direction Générale & Supervise l'entreprise et consulte les rapports stratégiques (chiffre d'affaires, impayés, stocks, situation financière). \\
+			\hline
+			\textbf{Commercial} & Commercial & Gère les clients, enregistre les ventes multi-produits et génère les factures. \\
+			\hline
+			\textbf{Magasinier} & Magasin & Gère les produits, tient à jour les stocks et suit les alertes de seuil. \\
+			\hline
+			\textbf{Agent Achats} & Achats & Gère les fournisseurs et les commandes d'approvisionnement. \\
+			\hline
+			\textbf{Comptable} & Comptabilité & Enregistre les paiements, suit les statuts de facture et produit les états financiers. \\
+			\hline
+			\textbf{Gestionnaire RH} & Ressources Humaines & Gère les employés et les comptes utilisateurs. \\
+			\hline
+			\textbf{Administrateur BD} & Informatique & Administre la base : sauvegardes, restauration, privilèges, sécurité. \\
+			\hline
+		\end{tabularx}
+		\caption{Acteurs du système et leurs responsabilités}
+		\label{tab:acteurs}
+	\end{table}
+	
+	\Needspace{9\baselineskip}
+	\subsection{Analyse de l'existant}
+	L'analyse de l'existant montre que la gestion actuelle, fondée sur un cahier et des fichiers Excel, échoue parce qu'elle repose sur des supports dispersés, sans contrôle ni traçabilité. Le tableau~\ref{tab:critique} synthétise cette critique en distinguant, pour chaque constat, la limite observée et sa cause profonde.
+	
+	\begin{table}[H]
+		\centering
+		\tablestyle
+		\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}p{4.2cm}|>{\raggedright\arraybackslash}X|}
+			\hline
+			\rowcolor{primary}
+			\hcell{Constat} & \hcell{Limite observée} & \hcell{Cause profonde} \\
+			\hline
+			Cahier et fichiers Excel & Informations dispersées, non fiables & Absence de base de données centralisée \\
+			\hline
+			Saisie multiple par plusieurs employés & Doublons et incohérences & Absence de contrôle d'intégrité \\
+			\hline
+			Factures établies manuellement & Erreurs de calcul, retards & Absence d'automatisation \\
+			\hline
+			Aucun suivi des recettes & Pilotage à l'aveugle & Absence de rapports de gestion \\
+			\hline
+			Aucune gestion des droits & Tout employé peut tout modifier & Absence de gestion des rôles et privilèges \\
+			\hline
+		\end{tabularx}
+		\caption{Synthèse de la critique de l'existant}
+		\label{tab:critique}
+	\end{table}
+	
+	\Needspace{9\baselineskip}
+	\subsection{Identification des besoins}
+	Le système doit couvrir les besoins fonctionnels suivants :
+	\begin{itemize}[leftmargin=1.5em, itemsep=1pt, topsep=3pt]
+		\item authentifier les utilisateurs et gérer les sessions (BF-01) ;
+		\item gérer les clients : créer, modifier, supprimer, rechercher (BF-02) ;
+		\item gérer les produits et les stocks avec alertes de seuil (BF-03) ;
+		\item gérer les fournisseurs et les commandes d'approvisionnement (BF-04) ;
+		\item enregistrer les ventes multi-produits avec contrôle de stock (BF-05) ;
+		\item générer automatiquement les factures (BF-06) ;
+		\item enregistrer les paiements et mettre à jour le statut des factures (BF-07) ;
+		\item gérer les employés et les comptes utilisateurs (BF-08) ;
+		\item produire des états de gestion (chiffre d'affaires, impayés, stocks) (BF-09) ;
+		\item produire une situation financière actualisée pour la direction (BF-10) ;
+		\item administrer la base : sauvegarde, restauration, privilèges, sécurité (BF-11).
+	\end{itemize}
+	
+	Les besoins non fonctionnels incluent : la \textbf{fiabilité} (source unique de vérité, contraintes d'intégrité), la \textbf{sécurité} (authentification, rôles, moindre privilège, chiffrement des sauvegardes), la \textbf{traçabilité} (historique des ventes, paiements, mouvements de stock), la \textbf{performance} (temps de réponse inférieur à trois secondes sur les écrans courants), la \textbf{disponibilité} (sauvegardes régulières, restauration testée), l'\textbf{ergonomie} (interfaces simples pour des utilisateurs peu technophiles), la \textbf{maintenabilité} et le \textbf{coût maîtrisé}.
+	
+	\Needspace{9\baselineskip}
+	\subsection{Interactions acteurs / système}
+	Les interactions entre les acteurs et le système s'organisent autour de sept modules fonctionnels : \emph{clients}, \emph{ventes}, \emph{produits et stocks}, \emph{fournisseurs et achats}, \emph{paiements}, \emph{rapports} et \emph{administration}. Le commercial intervient sur les clients et les ventes, en lecture sur les produits et les paiements ; le magasinier gère les produits et les stocks, en lecture sur les fournisseurs ; l'agent achats gère les fournisseurs et les commandes, en lecture sur les produits ; le comptable gère les paiements, en lecture sur les ventes et les factures, et consulte les rapports ; le directeur général consulte les rapports stratégiques ; le gestionnaire RH gère les employés et les comptes utilisateurs ; l'administrateur de base de données intervient sur l'administration technique (sauvegardes, privilèges, sécurité). Cette répartition garantit le principe du \emph{moindre privilège} : chaque acteur n'accède qu'aux modules nécessaires à l'exercice de sa fonction.
+	
+	%==================== 3. JUSTIFICATION ====================
+	\Needspace{20\baselineskip}
+	\section{Justification de l'informatisation}
+	\begin{conclusionbox}
+		L'analyse des besoins conclut à la nécessité et à la viabilité de l'informatisation. Sur le plan \textbf{fonctionnel}, la gestion actuelle ne permet ni fiabilité, ni traçabilité, ni pilotage : les informations sont dispersées, les erreurs se multiplient, et la direction ne dispose d'aucune visibilité actualisée. Sur le plan \textbf{technique}, la solution est mature : base de données relationnelle MySQL, application métier développée en environnement standard, sauvegardes automatisées, gestion fine des privilèges. Sur le plan \textbf{économique}, l'investissement reste modéré au regard des pertes actuelles (ventes perdues, impayés non suivis, redressements fiscaux) et des gains attendus (productivité, fiabilité, réactivité). Sur le plan \textbf{opérationnel}, les acteurs sont identifiés et leurs interactions formalisées ; l'ergonomie cible reste simple, adaptée à des utilisateurs peu technophiles. Sur le plan \textbf{juridique}, la solution respecte les principes de protection des données personnelles (clients, employés) par le contrôle d'accès, la minimisation et la durée de rétention.
+	\end{conclusionbox}
+	
+	\bigskip
+	
+	La décision d'informatiser repose ainsi sur trois motifs convergents : \emph{fiabiliser} la gestion en centralisant les données dans une base unique et cohérente ; \emph{produire en temps réel} les états de gestion dont la direction a besoin pour piloter ; \emph{sécuriser} les accès et les données par une gestion fine des rôles et des privilèges. Ces trois motifs structurent l'ensemble des fonctionnalités attendues du dispositif.
+	
+	%==================== 4. FONCTIONNALITÉS ====================
+	\Needspace{14\baselineskip}
+	\section{Fonctionnalités attendues}
+	
+	Les fonctionnalités attendues du dispositif, numérotées de F1 à F13, formalisent les besoins identifiés et serviront de base à la construction du diagramme de cas d'utilisation (Livrable 2). Chaque fonctionnalité est associée à un ou plusieurs acteurs et brièvement décrite.
+	
+	\begin{enumerate}[leftmargin=1.8em, itemsep=3pt, topsep=4pt]
+		\item \textbf{S'authentifier} (tous les acteurs) : vérification du login et du mot de passe, ouverture de session selon le rôle.
+		\item \textbf{Gérer les clients} (commercial) : création, modification, suppression, recherche multicritère des fiches clients.
+		\item \textbf{Enregistrer une vente} (commercial) : sélection des produits et des quantités, contrôle du stock disponible, validation.
+		\item \textbf{Gérer une facture} (commercial, comptable) : génération automatique de la facture à partir de la vente, consultation, impression.
+		\item \textbf{Enregistrer un paiement} (comptable) : saisie du montant et du mode, mise à jour automatique du statut de la facture.
+		\item \textbf{Gérer les produits} (magasinier) : création, modification, suppression, consultation des fiches produits.
+		\item \textbf{Gérer les stocks} (magasinier) : mise à jour des quantités, suivi des seuils d'alerte, historique des mouvements.
+		\item \textbf{Gérer les fournisseurs} (agent achats) : création, modification, suppression, consultation des fiches fournisseurs.
+		\item \textbf{Gérer les commandes fournisseurs} (agent achats, magasinier) : création, suivi, réception, mise à jour du stock.
+		\item \textbf{Gérer les employés} (gestionnaire RH) : création, modification, suppression, consultation des fiches employés.
+		\item \textbf{Gérer les utilisateurs} (administrateur, RH) : création des comptes, attribution des rôles, gestion des privilèges.
+		\item \textbf{Consulter les rapports} (directeur général, comptable) : tableaux de bord, chiffre d'affaires, impayés, stocks, situation financière.
+		\item \textbf{Administrer la base} (administrateur BD) : sauvegardes, restauration, gestion des privilèges, sécurisation des comptes.
+	\end{enumerate}
+	
+	%==================== 5. COMPOSANTS DU SYSTÈME ====================
+	\Needspace{26\baselineskip}
+	\section{Composants du système}
+	
+	Avant de décrire le scénario pratique, il convient d'identifier les composants qui interviendront dans le fonctionnement du dispositif. Ces composants se répartissent en quatre catégories complémentaires : les \emph{interfaces utilisateur}, les \emph{modules métier}, l'\emph{infrastructure technique} et les \emph{services d'administration}. Le tableau~\ref{tab:composants} les recense avec leur rôle principal.
+	
+	\begin{table}[H]
+		\centering
+		\tablestyle
+		\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.36\textwidth}|>{\raggedright\arraybackslash}X|}
+			\hline
+			\rowcolor{primary}
+			\hcell{Composant} & \hcell{Rôle principal} \\
+			\hline
+			\textbf{Interface utilisateur (navigateur)} & Permet à chaque acteur d'accéder à ses modules, selon son rôle et ses privilèges. \\
+			\hline
+			\textbf{Module d'authentification} & Vérifie le login et le mot de passe, ouvre la session et contrôle les droits d'accès. \\
+			\hline
+			\textbf{Module de gestion des clients} & Crée, modifie, supprime et recherche les fiches clients. \\
+			\hline
+			\textbf{Module de gestion des ventes} & Enregistre les ventes multi-produits avec contrôle du stock disponible. \\
+			\hline
+			\textbf{Module de gestion des stocks} & Met à jour les quantités, suit les seuils d'alerte et historise les mouvements. \\
+			\hline
+			\textbf{Module de facturation} & Génère automatiquement les factures à partir des ventes, les met en forme et permet l'impression. \\
+			\hline
+			\textbf{Module de comptabilité} & Enregistre les paiements, met à jour le statut des factures et produit les états financiers. \\
+			\hline
+			\textbf{Module de rapports} & Produit les tableaux de bord et les états de gestion destinés à la direction et aux responsables. \\
+			\hline
+			\textbf{Base de données MySQL} & Stocke de manière centralisée l'ensemble des données (clients, produits, ventes, factures, paiements, employés). \\
+			\hline
+			\textbf{Serveur applicatif} & Héberge l'application métier et la logique de traitement des opérations. \\
+			\hline
+			\textbf{Poste client} & Équipement utilisé par chaque acteur pour accéder à l'application via un navigateur. \\
+			\hline
+			\textbf{Imprimante réseau} & Permet l'impression des factures et des rapports de gestion. \\
+			\hline
+			\textbf{Système de sauvegarde} & Réalise les sauvegardes automatiques et permet la restauration en cas d'incident. \\
+			\hline
+		\end{tabularx}
+		\caption{Composants du système et leurs rôles}
+		\label{tab:composants}
+	\end{table}
+	
+	\Needspace{9\baselineskip}
+	\subsection*{Scénario pratique}
+	
+	Le scénario suivant illustre le fonctionnement du dispositif dans une situation concrète : un client se présente à l'entreprise pour acheter un ordinateur portable et une imprimante. Il met en évidence l'interaction entre les composants identifiés ci-dessus et montre comment les modules métier, l'infrastructure et la base de données coopèrent pour produire un résultat fiable et traçable.
+	
+	\stepbox{1-}{Le client se présente au service commercial et exprime son besoin : l'achat d'un ordinateur portable et d'une imprimante. Le commercial ouvre l'application depuis son poste client, saisit son login et son mot de passe. Le module d'authentification vérifie les identifiants dans la base de données MySQL, confirme le rôle de l'utilisateur et ouvre la session en lui accordant uniquement les droits correspondant à sa fonction.}
+	
+	\stepbox{2-}{Le commercial recherche le client dans le module de gestion des clients, en saisissant son nom ou son numéro de téléphone. Si le client est déjà enregistré, sa fiche s'affiche avec son historique d'achats ; sinon, le commercial crée une nouvelle fiche en renseignant le nom, le prénom, l'adresse, le téléphone et l'email. La base de données enregistre immédiatement la fiche et attribue un identifiant unique.}
+	
+	\stepbox{3-}{Le commercial sélectionne les produits demandés : un ordinateur portable et une imprimante. Le module de gestion des ventes interroge le module de gestion des stocks pour vérifier la quantité disponible. Si le stock est suffisant, la vente peut être poursuivie ; dans le cas contraire, une alerte s'affiche et le commercial informe le client de l'indisponibilité.}
+	
+	\stepbox{4-}{Le commercial saisit les quantités souhaitées, le prix unitaire est automatiquement récupéré depuis la fiche produit. Le module calcule le montant total de la vente et le présente au commercial pour vérification. Le commercial confirme la commande auprès du client, qui donne son accord.}
+	
+	\stepbox{5-}{Le commercial valide la vente. Le module de gestion des ventes enregistre la vente dans la base de données, puis déclenche trois actions simultanées : la mise à jour des stocks (les quantités vendues sont déduites), la génération automatique d'une facture par le module de facturation, et l'alimentation du module de rapports pour le calcul du chiffre d'affaires.}
+	
+	\stepbox{6-}{La facture est générée avec un numéro unique, la date d'émission, les coordonnées du client, le détail des produits vendus, les quantités, les prix unitaires et le montant total. Elle est transmise au module de comptabilité pour suivi, et le commercial imprime la facture sur l'imprimante réseau pour la remettre au client. Le statut initial de la facture est « IMPAYÉE ».}
+	
+	\stepbox{7-}{Le client procède au règlement de sa facture au service comptable. Le comptable saisit dans le module de comptabilité le montant payé et le mode de paiement (espèces, virement, chèque ou mobile). Si le règlement est partiel, un solde restant est calculé et le statut de la facture devient « PARTIELLE » ; si le règlement est intégral, le statut devient « PAYÉE ». La base de données est mise à jour et l'opération est historisée.}
+	
+	\stepbox{8-}{Le directeur général et le comptable peuvent à tout moment consulter le module de rapports : chiffre d'affaires du jour, produits les plus vendus, factures impayées, montant total des paiements reçus, situation financière actualisée. Les données sont calculées en temps réel à partir de la base de données et restituées sous forme de tableaux et de graphiques.}
+	
+	\stepbox{9-}{En arrière-plan, le système de sauvegarde effectue automatiquement une copie complète de la base de données à intervalle régulier. En cas d'incident (panne, erreur de manipulation, tentative d'intrusion), l'administrateur de base de données peut restaurer une sauvegarde récente dans une base de test, vérifier son intégrité, puis procéder à la restauration en production.}
+	
+	\stepbox{10-}{À chaque opération sensible (création de client, validation de vente, enregistrement de paiement, modification de stock, changement de privilège), le système journalise l'auteur, la date, l'heure et la nature de l'opération dans un journal d'audit. Ce journal garantit la traçabilité complète des actions et facilite les contrôles internes comme les audits externes.}
+	
+	\bigskip
+	
+	Ce scénario illustre la valeur ajoutée du dispositif : une opération de vente apparemment simple mobilise en réalité plusieurs composants (authentification, gestion des clients, gestion des ventes, gestion des stocks, facturation, comptabilité, rapports, sauvegarde, journal d'audit) qui coopèrent de manière coordonnée pour produire un résultat fiable, traçable et immédiatement exploitable. Il confirme que le dispositif n'est pas une simple collection d'outils indépendants, mais un \emph{système intégré} où chaque opération alimente automatiquement les autres modules et où la donnée reste cohérente de bout en bout.
+	
+	%==================== 6. RAPPORTS ====================
+	\Needspace{14\baselineskip}
+	\section{Rapports de gestion}
+	
+	Les rapports de gestion constituent le livrable opérationnel du dispositif : ils transforment les données brutes en informations exploitables pour la direction et les responsables. Les informations attendues dans ces rapports sont les suivantes :
+	
+	\begin{itemize}[leftmargin=1.5em, itemsep=2pt, topsep=3pt]
+		\item les cinq produits les plus vendus, avec les quantités vendues ;
+		\item les clients ayant effectué moins de trois achats, afin de cibler les actions commerciales ;
+		\item le montant total des ventes par commercial, pour évaluer la performance individuelle ;
+		\item la liste des fournisseurs de l'entreprise ;
+		\item les produits qui n'ont jamais été vendus, pour ajuster le catalogue ;
+		\item les factures impayées ou partiellement payées, avec le reste à payer ;
+		\item le montant total des paiements reçus ;
+		\item les ventes réalisées entre deux dates, pour les analyses périodiques ;
+		\item le meilleur client selon le montant total de ses achats, pour la fidélisation ;
+		\item le chiffre d'affaires de chaque commercial, par mois et par année ;
+		\item la situation financière actualisée, à destination de la direction générale.
+	\end{itemize}
+	
+	Ces rapports sont destinés principalement au directeur général et au comptable, mais certains d'entre eux intéressent aussi le commercial (top produits, meilleurs clients, ventes par commercial), le magasinier (stocks disponibles, alertes de seuil) et l'agent achats (fournisseurs, commandes en cours). Le dispositif devra donc permettre à chaque acteur d'accéder aux rapports relevant de son périmètre, sans pour autant lui donner accès aux données sensibles des autres services.
+	
+	\newpage
+	
+	%==================== CONCLUSION ====================
+	\Needspace{14\baselineskip}
+	\section*{Conclusion}
+	\addcontentsline{toc}{section}{Conclusion générale}
+	
+	Face aux limites d'une gestion artisanale fondée sur un cahier et des fichiers Excel, AFRICA BUSINESS SARL a décidé d'informatiser l'ensemble de ses activités. Ce document d'analyse fonctionnelle, premier livrable du projet, a permis de poser les fondations du futur dispositif : il a décrit le contexte et les problèmes rencontrés, identifié les sept acteurs du système et leurs responsabilités, analysé la critique de l'existant, formalisé les onze besoins fonctionnels et les besoins non fonctionnels, précisé les interactions acteurs-système, défini les treize fonctionnalités attendues, identifié les composants du système et illustré leur coopération à travers un scénario pratique concret.
+	
+	\begin{conclusionbox}
+		\textbf{\textcolor{primary}{Synthèse du Livrable 1.}}
+		\begin{itemize}[leftmargin=1.5em, itemsep=2pt, topsep=3pt]
+			\item \textbf{Contexte} : gestion artisanale (cahier, Excel) source de pertes, d'erreurs, d'incohérences et d'absence de visibilité financière.
+			\item \textbf{Acteurs} : sept acteurs identifiés (directeur général, commercial, magasinier, agent achats, comptable, gestionnaire RH, administrateur BD) avec leurs responsabilités et leurs interactions.
+			\item \textbf{Besoins} : onze besoins fonctionnels (BF-01 à BF-11) et des exigences non fonctionnelles (fiabilité, sécurité, traçabilité, performance, disponibilité, ergonomie, maintenabilité).
+			\item \textbf{Fonctionnalités} : treize fonctionnalités attendues (F1 à F13) prêtes à être formalisées en cas d'utilisation UML.
+			\item \textbf{Composants} : treize composants identifiés (interfaces, modules métier, infrastructure, administration) et un scénario pratique démontrant leur coopération de bout en bout.
+			\item \textbf{Rapports} : onze rapports de gestion identifiés, destinés au directeur général, au comptable, au commercial, au magasinier et à l'agent achats.
+		\end{itemize}
+	\end{conclusionbox}
+	
+	Ce livrable constitue la référence fonctionnelle pour les phases suivantes : la modélisation UML (Livrable 2), qui formalisera graphiquement les acteurs, les fonctionnalités et les interactions ; puis la conception de la base de données (Livrable 3), qui traduira ces besoins en tables, relations et contraintes, avant le développement, les tests et la mise en production du dispositif.
+	
+\end{document}

@@ -1,0 +1,939 @@
+\documentclass[12pt, a4paper]{article}
+
+%==================== PACKAGES ====================
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage[top=2.6cm,bottom=2.4cm,left=2.4cm,right=2.4cm,headheight=15pt]{geometry}
+\usepackage{microtype}
+\usepackage{makecell}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{indentfirst}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{longtable}
+\usepackage{etoolbox}
+\usepackage{float}
+\usepackage{listings}
+\usetikzlibrary{calc,positioning,babel,arrows.meta,shapes.geometric}
+
+%==================== PALETTE ====================
+\definecolor{primary}{RGB}{34,76,92}
+\definecolor{accent}{RGB}{199,111,65}
+\definecolor{soft}{RGB}{74,124,137}
+\definecolor{dark}{RGB}{55,60,65}
+\definecolor{bg}{RGB}{249,246,240}
+\definecolor{rowalt}{RGB}{237,243,242}
+\definecolor{shadow}{RGB}{210,205,195}
+\definecolor{codebg}{RGB}{248,248,248}
+\definecolor{codekw}{RGB}{0,0,180}
+\definecolor{codecm}{RGB}{100,100,100}
+\definecolor{codestr}{RGB}{180,0,0}
+
+\usepackage[colorlinks=true,linkcolor=primary,urlcolor=primary]{hyperref}
+
+%==================== PARAMÈTRES ====================
+\newcommand{\matiere}{Génie Logiciel}
+\newcommand{\theme}{Conception et administration de la base de données d'AFRICA BUSINESS SARL}
+\newcommand{\niveau}{Livrable 3}
+\newcommand{\encadrant}{Dr. CAPO-CHICHI Gilbert}
+\newcommand{\anneeuniv}{2026--2027}
+\newcommand{\auteur}{BONOU Mahuna Justus}
+
+%==================== LISTES ====================
+\setlist[itemize]{label=$\bullet$}
+
+%==================== TITRES ====================
+\titleformat{\section}
+{\Large\bfseries\color{primary}}
+{\textcolor{accent}{\thesection.}}
+{0.6em}
+{}
+[\vspace{0.3em}{\color{accent}\rule{\linewidth}{0.8pt}}]
+\titlespacing*{\section}{0pt}{2em}{0.8em}
+
+\titleformat{\subsection}
+{\large\bfseries\color{primary}}
+{\textcolor{accent}{\thesubsection}}
+{0.6em}
+{}
+\titlespacing*{\subsection}{0pt}{1.6em}{0.7em}
+
+\titleformat{name=\subsection,numberless}
+{\large\bfseries\color{primary}}
+{\textcolor{accent}{\rule[0.25ex]{0.5em}{0.5em}}}
+{0.5em}
+{}
+\titlespacing*{name=\subsection,numberless}{0pt}{1.6em}{0.7em}
+
+\titleformat{name=\section,numberless}
+{\Large\bfseries\color{primary}}
+{\textcolor{accent}{\rule[0.3ex]{0.6em}{0.6em}}}
+{0.6em}
+{}
+[\vspace{0.3em}{\color{accent}\rule{\linewidth}{0.8pt}}]
+\titlespacing*{name=\section,numberless}{0pt}{2em}{0.8em}
+
+%==================== EN-TÊTE / PIED ====================
+\pagestyle{fancy}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\ \ #1}}
+\providecommand{\subsectionmark}[1]{}
+\renewcommand{\subsectionmark}[1]{}
+\newcommand{\hfstyle}{%
+	\fancyhf{}
+	\fancyhead[L]{\color{soft}\footnotesize\scshape\matiere}
+	\fancyhead[R]{\color{dark}\footnotesize\itshape AFRICA BUSINESS SARL}
+	\fancyfoot[L]{\color{dark}\footnotesize UNSTIM\,--\,ENSGMM2}
+	\fancyfoot[C]{\color{primary}\small\textemdash\ \thepage\ \textemdash}
+	\fancyfoot[R]{\color{dark}\footnotesize\anneeuniv}
+	\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height 0.5pt\hfill}}
+	\renewcommand{\footrule}{\hbox to\headwidth{\color{soft!45}\leaders\hrule height 0.3pt\hfill}}
+	\renewcommand{\headrulewidth}{0.5pt}
+	\renewcommand{\footrulewidth}{0.3pt}}
+\hfstyle
+\fancypagestyle{plain}{\hfstyle}
+
+%==================== TABLEAUX ====================
+\renewcommand{\arraystretch}{1.35}
+\newcommand{\hcell}[1]{\textcolor{white}{\textbf{#1}}}
+\arrayrulecolor{primary!35}
+\setlength{\arrayrulewidth}{0.5pt}
+\newcommand{\tablestyle}{\small\rowcolors{2}{rowalt}{white}}
+
+%==================== BOÎTES ====================
+\newtcolorbox{conclusionbox}{
+	enhanced, breakable, colback=bg, colframe=bg,
+	borderline west={3pt}{0pt}{accent},
+	boxrule=0pt, arc=3pt, left=10pt, right=10pt, top=8pt, bottom=8pt,
+	sharp corners=downhill
+}
+\newcommand{\stepbox}[2]{%
+	\begin{tcolorbox}[enhanced, breakable, colback=bg, colframe=bg, boxrule=0pt,
+		borderline west={3.5pt}{0pt}{primary}, arc=2pt, left=10pt, right=8pt, top=4pt, bottom=4pt,
+		before skip=5pt, after skip=5pt]
+		\textbf{\textcolor{primary}{#1}}\,#2
+	\end{tcolorbox}%
+}
+\newtcolorbox{infobox}[1][]{
+	enhanced, breakable, colback=white, colframe=primary!70,
+	boxrule=0.6pt, arc=2pt, left=10pt, right=10pt, top=6pt, bottom=6pt,
+	title=#1, coltitle=white, colbacktitle=primary,
+	fonttitle=\bfseries\small
+}
+
+%==================== LISTINGS SQL ====================
+\lstdefinestyle{sql}{
+	language=SQL,
+	backgroundcolor=\color{codebg},
+	basicstyle=\ttfamily\footnotesize,
+	keywordstyle=\color{codekw}\bfseries,
+	commentstyle=\color{codecm}\itshape,
+	stringstyle=\color{codestr},
+	numbers=left,
+	numberstyle=\tiny\color{gray},
+	numbersep=6pt,
+	frame=single,
+	rulecolor=\color{gray!50},
+	breaklines=true,
+	postbreak=\mbox{\textcolor{red}{$\hookrightarrow$}\space},
+	showstringspaces=false,
+	tabsize=2,
+	captionpos=b
+}
+\lstdefinestyle{bash}{
+	language=bash,
+	backgroundcolor=\color{codebg},
+	basicstyle=\ttfamily\footnotesize,
+	keywordstyle=\color{codekw}\bfseries,
+	commentstyle=\color{codecm}\itshape,
+	numbers=left,
+	numberstyle=\tiny\color{gray},
+	frame=single,
+	breaklines=true,
+	showstringspaces=false,
+	captionpos=b
+}
+
+\lstdefinestyle{mld}{
+	backgroundcolor=\color{codebg},
+	basicstyle=\ttfamily\footnotesize,
+	numbers=left,
+	numberstyle=\tiny\color{gray},
+	numbersep=6pt,
+	frame=single,
+	rulecolor=\color{gray!50},
+	breaklines=true,
+	showstringspaces=false,
+	tabsize=2,
+	captionpos=b,
+	columns=fullflexible,
+	keepspaces=true
+}
+
+%==================== LOGO SAFE ====================
+\newcommand{\safelogo}[1]{%
+	\IfFileExists{#1}{\includegraphics[height=1.8cm]{#1}}{\rule{0pt}{1.8cm}}}
+
+\setlength{\parskip}{0.2em}
+\setlength{\emergencystretch}{3em}
+
+%==================== PAGE DE GARDE ====================
+\newcommand{\pagedegarde}{%
+	\thispagestyle{empty}
+	\begin{tikzpicture}[remember picture, overlay]
+		\fill[primary] (current page.north west) rectangle ([yshift=-0.8cm]current page.north east);
+		\fill[accent]  ([yshift=-0.8cm]current page.north west) rectangle ([yshift=-0.95cm]current page.north east);
+		\fill[primary] (current page.south west) rectangle ([yshift=0.95cm]current page.south east);
+		\fill[accent]  ([yshift=0.95cm]current page.south west) rectangle ([yshift=1.10cm]current page.south east);
+	\end{tikzpicture}
+	\vspace*{0.9cm}
+	\noindent
+	\begin{minipage}[c]{0.48\textwidth}\raggedright
+		\safelogo{pictures/unstim.png}\par\vspace{2pt}
+		{\bfseries\small\textcolor{primary}{UNSTIM}}\par
+		{\scriptsize\textcolor{dark}{Université Nationale des Sciences, \newline Technologies, Ingénierie et Mathématiques}}
+	\end{minipage}\hfill
+	\begin{minipage}[c]{0.48\textwidth}\raggedleft
+		\safelogo{pictures/ensgmm.png}\par\vspace{2pt}
+		{\bfseries\small\textcolor{primary}{ENSGMM}}\par
+		{\scriptsize\textcolor{dark}{École Nationale Supérieure de Génie Mathématique et Modélisation}}
+	\end{minipage}
+	\vspace{1.5cm}
+	\begin{center}
+		{\Large\bfseries\textcolor{primary}{\matiere}}\par
+		\vspace{0.4cm}
+		{\color{accent}\rule{0.35cm}{0.35cm}}\hspace{0.3cm}{\color{soft}\rule{0.35cm}{0.35cm}}\hspace{0.3cm}{\color{primary}\rule{0.35cm}{0.35cm}}
+	\end{center}
+	\vspace{1.2cm}
+	\begin{center}
+		\begin{tcolorbox}[enhanced, colback=bg, colframe=primary, boxrule=0.7pt, arc=2pt,
+			left=15pt, right=15pt, top=12pt, bottom=12pt,
+			width=0.88\textwidth, halign=center]
+			{\color{dark}\itshape\small Thème}\\[10pt]
+			{\Large\bfseries\color{primary}\theme}
+		\end{tcolorbox}
+	\end{center}
+	\vspace{0.8cm}
+	\begin{center}
+		{\large\bfseries\textcolor{soft}{\niveau}}
+	\end{center}
+	\vfill
+	\begin{center}
+		{\color{dark}\small Sous la direction de}\\[4pt]
+		{\Large\bfseries\textcolor{primary}{\encadrant}}\\[0.7cm]
+		{\color{dark}\small Travail réalisé par}\\[4pt]
+		{\Large\bfseries\textcolor{primary}{\auteur}}\\[0.8cm]
+		{\color{dark}\small Année universitaire : \anneeuniv}
+	\end{center}
+	\vspace*{0.5cm}
+	\newpage
+}
+
+%==================== DOCUMENT ====================
+\begin{document}
+	
+	\pagenumbering{alph}
+	\pagedegarde
+	\pagenumbering{arabic}
+	
+	\tableofcontents
+	\newpage
+	
+	%==================== INTRODUCTION ====================
+	\section*{Introduction générale}
+	\addcontentsline{toc}{section}{Introduction générale}
+	
+	Ce document constitue le \textbf{Livrable 3} du projet d'informatisation
+	d'AFRICA BUSINESS SARL. Après l'analyse fonctionnelle (Livrable 1) et la
+	modélisation UML (Livrable 2), il traduit les besoins identifiés en une
+	base de données relationnelle opérationnelle, déployée sous MySQL.
+	
+	Il couvre l'ensemble de la démarche de conception : le modèle conceptuel
+	de données (MCD), sa transformation en modèle logique (MLD), puis en
+	modèle physique (MPD) avec le script SQL complet. Il présente ensuite le
+	jeu de données de démonstration, les triggers et vues, les dix requêtes
+	d'états de gestion exigées par le cahier des charges, et enfin
+	l'administration et la sécurisation de la base.
+	
+	\newpage
+	
+	%==================== 1. MCD ====================
+	\section{Modèle Conceptuel de Données (MCD)}
+	
+	\subsection{Entités et attributs}
+	
+	Le MCD est construit à partir des acteurs et des besoins identifiés dans
+	le Livrable 1. Il comporte douze entités, chacune décrite par un
+	identifiant (souligné) et des attributs propres. Les entités se
+	regroupent en quatre familles fonctionnelles :
+	\begin{itemize}[leftmargin=1.5em, itemsep=2pt, topsep=3pt]
+		\item \textbf{Structure interne} : SERVICE, EMPLOYÉ, UTILISATEUR ;
+		\item \textbf{Acteurs commerciaux} : CLIENT, FOURNISSEUR ;
+		\item \textbf{Catalogue} : PRODUIT ;
+		\item \textbf{Flux métier} : VENTE, LIGNE\_VENTE, FACTURE, PAIEMENT,
+		COMMANDE\_FOURNISSEUR, LIGNE\_COMMANDE.
+	\end{itemize}
+	
+	\begin{itemize}[leftmargin=1.5em, itemsep=2pt, topsep=3pt]
+		\item \textbf{SERVICE} (\underline{id\_service}, nom\_service, responsabilité)
+		\item \textbf{EMPLOYÉ} (\underline{id\_employe}, nom, prénom, adresse, téléphone, fonction)
+		\item \textbf{UTILISATEUR} (\underline{id\_utilisateur}, login, mot\_de\_passe, rôle, actif)
+		\item \textbf{CLIENT} (\underline{id\_client}, nom, prénom, adresse, téléphone, email)
+		\item \textbf{FOURNISSEUR} (\underline{id\_fournisseur}, nom, adresse, téléphone, email)
+		\item \textbf{PRODUIT} (\underline{id\_produit}, désignation, description, prix\_achat, prix\_vente, quantité\_stock, seuil\_alerte)
+		\item \textbf{VENTE} (\underline{id\_vente}, date\_vente)
+		\item \textbf{LIGNE\_VENTE} (quantité, prix\_unitaire)
+		\item \textbf{FACTURE} (\underline{id\_facture}, numéro\_facture, date\_facture, montant\_total, statut)
+		\item \textbf{PAIEMENT} (\underline{id\_paiement}, date\_paiement, montant, mode\_paiement)
+		\item \textbf{COMMANDE\_FOURNISSEUR} (\underline{id\_commande}, date\_commande, statut)
+		\item \textbf{LIGNE\_COMMANDE} (quantité, prix\_unitaire)
+	\end{itemize}
+	
+	\subsection{Associations et cardinalités}
+	
+	Le tableau~\ref{tab:associations} recense les douze associations entre
+	entités, avec leurs cardinalités. Les cardinalités s'interprètent ainsi :
+	\textbf{(1,1)} signifie « exactement une fois », \textbf{(0,1)} « zéro ou
+	une fois », \textbf{(1,n)} « une ou plusieurs fois ». Les entités
+	\texttt{COMMANDE\_F} et \texttt{LIGNE\_CMD} sont les formes abrégées de
+	\texttt{COMMANDE\_FOURNISSEUR} et \texttt{LIGNE\_COMMANDE}.
+	
+	\begin{longtable}{|>{\raggedright\arraybackslash}p{3cm}|>{\raggedright\arraybackslash}p{3.2cm}|>{\centering\arraybackslash}p{1.8cm}|>{\raggedright\arraybackslash}p{3.2cm}|>{\centering\arraybackslash}p{1.8cm}|}
+		\hline
+		\rowcolor{primary}
+		\hcell{Association} & \hcell{Entité 1} & \hcell{Card. 1} & \hcell{Entité 2} & \hcell{Card. 2} \\
+		\hline
+		\endfirsthead
+		\hline
+		\rowcolor{primary}
+		\hcell{Association} & \hcell{Entité 1} & \hcell{Card. 1} & \hcell{Entité 2} & \hcell{Card. 2} \\
+		\hline
+		\endhead
+		\hline
+		\endfoot
+		Contenir & SERVICE & (1,n) & EMPLOYÉ & (1,1) \\
+		\hline
+		Posséder & EMPLOYÉ & (0,1) & UTILISATEUR & (1,1) \\
+		\hline
+		Effectuer & CLIENT & (1,n) & VENTE & (1,1) \\
+		\hline
+		Réaliser & EMPLOYÉ & (1,n) & VENTE & (1,1) \\
+		\hline
+		Composer & VENTE & (1,n) & LIGNE\_VENTE & (1,1) \\
+		\hline
+		Concerne & PRODUIT & (1,n) & LIGNE\_VENTE & (1,1) \\
+		\hline
+		Générer & VENTE & (1,1) & FACTURE & (1,1) \\
+		\hline
+		Régler & FACTURE & (0,n) & PAIEMENT & (1,1) \\
+		\hline
+		Approvisionner & FOURNISSEUR & (1,n) & PRODUIT & (0,1) \\
+		\hline
+		Recevoir & FOURNISSEUR & (1,n) & COMMANDE\_F & (1,1) \\
+		\hline
+		Détailler & COMMANDE\_F & (1,n) & LIGNE\_CMD & (1,1) \\
+		\hline
+		Figurer & PRODUIT & (1,n) & LIGNE\_CMD & (1,1) \\
+		\hline
+		\caption{Associations et cardinalités du MCD}
+		\label{tab:associations}
+	\end{longtable}
+	\subsection{Représentation graphique simplifiée}
+	
+	La figure~\ref{fig:mcd} donne une vue synthétique des entités et de
+	leurs relations principales. Les associations \emph{Composer},
+	\emph{Détailler} et \emph{Régler} sont des compositions (losange plein) :
+	les lignes n'existent pas sans leur entête.
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[font=\scriptsize,
+			ent/.style={draw, rectangle, rounded corners=2pt, fill=blue!8,
+				minimum width=2.4cm, minimum height=0.7cm, align=center},
+			assoc/.style={draw, ellipse, fill=orange!15, inner sep=1pt,
+				minimum width=1.6cm, minimum height=0.55cm, align=center, font=\tiny}]
+			% Entités principales
+			\node[ent] (SERV) at (0,6) {SERVICE};
+			\node[ent] (EMP)  at (0,4.5) {EMPLOYÉ};
+			\node[ent] (USER) at (0,3) {UTILISATEUR};
+			\node[ent] (CLI)  at (0,0) {CLIENT};
+			\node[ent] (VEN)  at (3.5,0) {VENTE};
+			\node[ent] (LV)   at (7,0) {LIGNE\_VENTE};
+			\node[ent] (PROD) at (7,2.5) {PRODUIT};
+			\node[ent] (FAC)  at (3.5,2.5) {FACTURE};
+			\node[ent] (PAI)  at (3.5,4.5) {PAIEMENT};
+			\node[ent] (FOUR) at (10.5,4.5) {FOURNISSEUR};
+			\node[ent] (CF)   at (10.5,2.5) {COMMANDE\_F};
+			\node[ent] (LC)   at (10.5,0) {LIGNE\_CMD};
+			
+			% Associations
+			\node[assoc] (a1) at (0,5.25) {Contenir};
+			\node[assoc] (a2) at (0,3.75) {Posséder};
+			\node[assoc] (a3) at (1.5,-0.9) {Effectuer};
+			\node[assoc] (a4) at (5.25,-0.9) {Composer};
+			\node[assoc] (a5) at (5.25,0.9) {Concerne};
+			\node[assoc] (a6) at (1.75,1.25) {Générer};
+			\node[assoc] (a7) at (3.5,3.5) {Régler};
+			\node[assoc] (a8) at (9,3.5) {Approvisionner};
+			\node[assoc] (a9) at (8.75,4.75) {Recevoir};
+			\node[assoc] (a10) at (10.5,1.25) {Détailler};
+			\node[assoc] (a11) at (8.75,1.25) {Figurer};
+			
+			% Liens
+			\draw (SERV) -- (a1); \draw (a1) -- (EMP);
+			\draw (EMP) -- (a2); \draw (a2) -- (USER);
+			\draw (CLI) -- (a3); \draw (a3) -- (VEN);
+			\draw (VEN) -- (a4); \draw (a4) -- (LV);
+			\draw (LV) -- (a5); \draw (a5) -- (PROD);
+			\draw (VEN) -- (a6); \draw (a6) -- (FAC);
+			\draw (FAC) -- (a7); \draw (a7) -- (PAI);
+			\draw (FOUR) -- (a8); \draw (a8) -- (PROD);
+			\draw (FOUR) -- (a9); \draw (a9) -- (CF);
+			\draw (CF) -- (a10); \draw (a10) -- (LC);
+			\draw (LC) -- (a11); \draw (a11) -- (PROD);
+		\end{tikzpicture}
+		\caption{Vue synthétique du MCD (associations principales)}
+		\label{fig:mcd}
+	\end{figure}
+	
+	\subsection{Justification des choix de modélisation}
+	
+	\begin{itemize}[leftmargin=1.5em, itemsep=2pt, topsep=3pt]
+		\item \textbf{LIGNE\_VENTE} et \textbf{LIGNE\_COMMANDE} sont des
+		entités faibles : elles n'existent pas sans leur vente ou commande
+		respective. Leur clé primaire est composite.
+		\item \textbf{FACTURE} est reliée à \textbf{VENTE} en (1,1)--(1,1) :
+		une vente donne exactement une facture, et une facture correspond à
+		une seule vente.
+		\item \textbf{PAIEMENT} est relié à \textbf{FACTURE} en (0,n)--(1,1) :
+		une facture peut recevoir zéro ou plusieurs paiements (paiement
+		partiel, total, ou échelonné).
+		\item \textbf{PRODUIT} est relié à \textbf{FOURNISSEUR} en (0,1)--(1,n) :
+		un produit a un fournisseur principal, mais un fournisseur peut
+		approvisionner plusieurs produits.
+	\end{itemize}
+	
+	%==================== 2. MLD ====================
+	\section{Modèle Logique de Données (MLD)}
+	
+	\subsection{Règles de transformation appliquées}
+	
+	Le passage du MCD au MLD applique les règles suivantes :
+	\begin{itemize}[leftmargin=1.5em, itemsep=2pt, topsep=3pt]
+		\item chaque entité devient une table ;
+		\item une association (1,n)--(1,1) devient une clé étrangère dans la table du côté (1,n) ;
+		\item une association (1,n)--(1,n) devient une table de jointure ;
+		\item les associations porteuses d'attributs (LIGNE\_VENTE, LIGNE\_COMMANDE) conservent leurs attributs dans la table de jointure ;
+		\item une association (1,1)--(1,1) devient une clé étrangère unique.
+	\end{itemize}
+	
+	\subsection{Schéma relationnel}
+	
+	Le schéma ci-dessous traduit chaque entité du MCD en une table. La clé
+	primaire est placée en première position ; les clés étrangères sont
+	précédées du symbole \texttt{\#}.
+	
+	\begin{lstlisting}[style=mld,caption={MLD — notation relationnelle}]
+		SERVICE (id_service, nom_service, responsabilite)
+		EMPLOYE (id_employe, nom, prenom, adresse, telephone, fonction, #id_service)
+		UTILISATEUR (id_utilisateur, login, mot_de_passe, role, actif, #id_employe)
+		CLIENT (id_client, nom, prenom, adresse, telephone, email)
+		FOURNISSEUR (id_fournisseur, nom, adresse, telephone, email)
+		PRODUIT (id_produit, designation, description, prix_achat, prix_vente,
+		quantite_stock, seuil_alerte, #id_fournisseur)
+		VENTE (id_vente, date_vente, #id_client, #id_employe)
+		LIGNE_VENTE (#id_vente, #id_produit, quantite, prix_unitaire)
+		FACTURE (id_facture, numero_facture, date_facture, montant_total,
+		statut, #id_vente)
+		PAIEMENT (id_paiement, date_paiement, montant, mode_paiement, #id_facture)
+		COMMANDE_FOURNISSEUR (id_commande, date_commande, statut,
+		#id_fournisseur, #id_employe)
+		LIGNE_COMMANDE (#id_commande, #id_produit, quantite, prix_unitaire)
+	\end{lstlisting}
+	
+	\subsection{Vérification de la normalisation}
+	
+	\begin{itemize}[leftmargin=1.5em, itemsep=2pt, topsep=3pt]
+		\item \textbf{1FN} : toutes les colonnes sont atomiques (pas de listes
+		ni de valeurs multiples). Les produits d'une vente sont éclatés dans
+		LIGNE\_VENTE.
+		\item \textbf{2FN} : dans LIGNE\_VENTE et LIGNE\_COMMANDE, les
+		attributs \texttt{quantite} et \texttt{prix\_unitaire} dépendent de la
+		clé composite entière (id\_vente, id\_produit).
+		\item \textbf{3FN} : aucun attribut non-clé ne dépend d'un autre
+		attribut non-clé. Par exemple, le nom du client n'est pas dupliqué
+		dans VENTE ; seul son identifiant y figure.
+	\end{itemize}
+	
+	%==================== 3. MPD ====================
+	\section{Modèle Physique de Données (MPD)}
+	
+	\subsection{Rôle du MPD}
+	
+	Le MPD est la \textbf{traduction du MLD dans un SGBD précis}, ici MySQL.
+	Il ne se contente pas de recopier les tables : il ajoute les
+	\textbf{types de données}, les \textbf{contraintes d'intégrité}, les
+	\textbf{index}, les \textbf{moteurs de stockage} et les \textbf{règles de
+		suppression}. C'est le document qui sera réellement exécuté par le SGBD
+	pour créer la base.
+	
+	\subsection{Choix techniques et justifications}
+	
+	\begin{infobox}[Types et contraintes]
+		\begin{itemize}[leftmargin=1.2em, itemsep=1pt, topsep=2pt]
+			\item \textbf{DECIMAL(12,2)} pour les montants : évite les
+			erreurs d'arrondi des types flottants (\texttt{FLOAT},
+			\texttt{DOUBLE}), critique pour les calculs financiers.
+			\item \textbf{ENUM} pour les statuts et rôles : garantit que la
+			colonne ne peut contenir que les valeurs autorisées (ex. :
+			\texttt{'IMPAYEE','PARTIELLE','PAYEE'}). Cela remplace une
+			contrainte \texttt{CHECK IN (...)} plus verbeuse.
+			\item \textbf{INT AUTO\_INCREMENT} pour les identifiants :
+			génère automatiquement un identifiant unique à chaque insertion.
+			\item \textbf{VARCHAR(50/100/150)} pour les chaînes : taille
+			adaptée à chaque attribut, pas de gaspillage d'espace.
+			\item \textbf{DATETIME} pour les dates : conserve la date et
+			l'heure, utile pour l'horodatage des ventes et paiements.
+		\end{itemize}
+	\end{infobox}
+	
+	\begin{infobox}[Contraintes d'intégrité]
+		\begin{itemize}[leftmargin=1.2em, itemsep=1pt, topsep=2pt]
+			\item \textbf{PRIMARY KEY} : identifie de manière unique chaque
+			ligne.
+			\item \textbf{FOREIGN KEY} : garantit que la clé étrangère
+			correspond à une ligne existante dans la table référencée
+			(intégrité référentielle).
+			\item \textbf{UNIQUE} sur \texttt{numero\_facture} et
+			\texttt{login} : interdit les doublons.
+			\item \textbf{NOT NULL} : impose une valeur non nulle.
+			\item \textbf{CHECK (quantite\_stock >= 0)} : empêche les stocks
+			négatifs.
+			\item \textbf{CHECK (quantite > 0)} sur les lignes : interdit
+			les quantités nulles ou négatives.
+		\end{itemize}
+	\end{infobox}
+	
+	\begin{infobox}[Moteur et encodage]
+		\begin{itemize}[leftmargin=1.2em, itemsep=1pt, topsep=2pt]
+			\item \textbf{ENGINE=InnoDB} : support des clés étrangères, des
+			transactions (COMMIT/ROLLBACK) et des verrous ligne à ligne.
+			C'est le moteur indispensable pour une base métier fiable.
+			\item \textbf{utf8mb4} : encodage complet supportant les
+			accents, les caractères spéciaux et les emojis ; indispensable
+			pour les noms et adresses en français.
+			\item \textbf{INDEX} sur \texttt{client.nom} : accélère les
+			recherches fréquentes par nom.
+			\item \textbf{ON DELETE CASCADE} sur les lignes : la suppression
+			d'une vente supprime automatiquement ses lignes, ce qui évite
+			les lignes orphelines.
+		\end{itemize}
+	\end{infobox}
+	
+	\subsection{Script de création de la base}
+	
+	Le script complet se trouve dans le fichier \emph{africa\_business.sql}.
+	Il crée la base, les douze tables, les contraintes d'intégrité, les
+	index et les règles de suppression. Chaque instruction \texttt{CREATE
+		TABLE} est précédée d'un commentaire indiquant le rôle de la table.
+	
+	%==================== 4. JEU DE DONNÉES ====================
+	\section{Jeu de données de démonstration}
+	
+	Le jeu de données sert à \textbf{tester les requêtes} et à
+	\textbf{valider les triggers}. Il est volontairement réaliste : six
+	services, six employés, sept utilisateurs, cinq clients, trois
+	fournisseurs, six produits, cinq ventes, cinq factures et quatre
+	paiements. Il couvre tous les cas de figure utiles :
+	\begin{itemize}[leftmargin=1.5em, itemsep=2pt, topsep=3pt]
+		\item des ventes sur plusieurs mois (janvier à mars 2024) pour les
+		analyses par période ;
+		\item des factures aux trois statuts (\texttt{IMPAYEE},
+		\texttt{PARTIELLE}, \texttt{PAYEE}) pour tester les rapports
+		d'impayés ;
+		\item des produits avec des stocks variés (certains sous le seuil
+		d'alerte) pour tester les alertes ;
+		\item des clients ayant effectué un, deux ou trois achats pour
+		tester la requête « moins de trois achats ».
+	\end{itemize}
+	
+	Le code complet se trouve dans le fichier \emph{insert.sql}.
+	
+	%==================== 5. TRIGGERS ET VUES ====================
+	\section{Triggers et vues}
+	
+	\subsection{Rôle des triggers}
+	
+	Un \textbf{trigger} (déclencheur) est un bloc de code SQL qui
+	s'exécute \textbf{automatiquement} lorsqu'un événement se produit sur une
+	table (\texttt{INSERT}, \texttt{UPDATE}, \texttt{DELETE}). Il se
+	déclenche \textbf{avant} (\texttt{BEFORE}) ou \textbf{après}
+	(\texttt{AFTER}) l'opération.
+	
+	L'intérêt des triggers dans ce projet est triple :
+	\begin{itemize}[leftmargin=1.5em, itemsep=2pt, topsep=3pt]
+		\item \textbf{garantir l'intégrité métier} : impossible de vendre plus
+		que le stock disponible, même si l'application est mal codée ;
+		\item \textbf{automatiser les mises à jour} : le stock se décrémente
+		tout seul à chaque vente ; le statut de la facture se met à jour tout
+		seul à chaque paiement ;
+		\item \textbf{centraliser la logique} : la règle est écrite une seule
+		fois, dans la base, et s'applique à tous les programmes.
+	\end{itemize}
+	
+	Les quatre triggers du projet sont les suivants :
+	\begin{itemize}[leftmargin=1.5em, itemsep=2pt, topsep=3pt]
+		\item \texttt{trg\_check\_stock\_before\_insert} : vérifie le stock
+		avant d'insérer une ligne de vente ; rejette l'insertion avec un
+		message d'erreur si le stock est insuffisant.
+		\item \texttt{trg\_update\_stock\_after\_insert} : décrémente le
+		stock après l'insertion d'une ligne de vente.
+		\item \texttt{trg\_update\_facture\_statut} : recalcule le total payé
+		et met à jour le statut de la facture (\texttt{PAYEE} ou
+		\texttt{PARTIELLE}) après insertion d'un paiement.
+		\item \texttt{trg\_reception\_commande} : incrémente le stock des
+		produits lorsqu'une commande fournisseur passe au statut
+		\texttt{RECUE}.
+	\end{itemize}
+	
+	Le code complet se trouve dans le fichier \emph{trigger.sql}.
+	
+	\subsection{Rôle des vues}
+	
+	Une \textbf{vue} est une \textbf{table virtuelle} construite à partir
+	d'une requête \texttt{SELECT}. Elle ne stocke pas de données : elle
+	exécute la requête à chaque consultation. Elle sert à :
+	\begin{itemize}[leftmargin=1.5em, itemsep=2pt, topsep=3pt]
+		\item \textbf{simplifier} les requêtes complexes en les encapsulant
+		sous un nom ;
+		\item \textbf{sécuriser} l'accès aux données en n'exposant que
+		certaines colonnes ;
+		\item \textbf{standardiser} les calculs (ex. : le reste à payer
+		d'une facture).
+	\end{itemize}
+	
+	Les trois vues du projet sont :
+	\begin{itemize}[leftmargin=1.5em, itemsep=2pt, topsep=3pt]
+		\item \texttt{v\_alertes\_stock} : liste les produits dont le stock
+		est inférieur ou égal au seuil d'alerte.
+		\item \texttt{v\_factures\_impayees} : liste les factures dont le
+		reste à payer est strictement positif, avec le total payé et le
+		reste à payer.
+		\item \texttt{v\_chiffre\_affaires\_mensuel} : calcule le chiffre
+		d'affaires par mois, à partir des lignes de vente.
+	\end{itemize}
+	
+	Le code complet se trouve dans le fichier \emph{vues.sql}.
+	
+	
+	%==================== 6. REQUÊTES ====================
+	\section{Requêtes SQL d'états de gestion}
+	
+	\subsection{Les 5 produits les plus vendus}
+	
+	Cette requête identifie les produits à fort rotation, utiles pour
+	prioriser les réapprovisionnements et mettre en avant les best-sellers.
+	
+	\begin{lstlisting}[style=sql]
+		SELECT p.id_produit, p.designation, SUM(lv.quantite) AS quantite_vendue
+		FROM produit p
+		JOIN ligne_vente lv ON p.id_produit = lv.id_produit
+		GROUP BY p.id_produit, p.designation
+		ORDER BY quantite_vendue DESC
+		LIMIT 5;
+	\end{lstlisting}
+	
+	\subsection{Les clients ayant effectué moins de 3 achats}
+	
+	Cette requête cible les clients à faible fréquence d'achat, afin de
+	leur proposer des actions commerciales de fidélisation.
+	
+	\begin{lstlisting}[style=sql]
+		SELECT c.id_client, c.nom, c.prenom, COUNT(v.id_vente) AS nb_achats
+		FROM client c
+		LEFT JOIN vente v ON c.id_client = v.id_client
+		GROUP BY c.id_client, c.nom, c.prenom
+		HAVING COUNT(v.id_vente) < 3
+		ORDER BY nb_achats;
+	\end{lstlisting}
+	
+	\subsection{Montant total des ventes par commercial}
+	
+	Cette requête évalue la performance individuelle de chaque commercial en
+	sommant le chiffre d'affaires qu'il a généré.
+	
+	\begin{lstlisting}[style=sql]
+		SELECT e.id_employe, e.nom, e.prenom,
+		SUM(lv.quantite * lv.prix_unitaire) AS montant_total
+		FROM employe e
+		JOIN vente v ON e.id_employe = v.id_employe
+		JOIN ligne_vente lv ON v.id_vente = lv.id_vente
+		GROUP BY e.id_employe, e.nom, e.prenom
+		ORDER BY montant_total DESC;
+	\end{lstlisting}
+	
+	\subsection{Les fournisseurs de l'entreprise}
+	
+	Cette requête liste les partenaires d'approvisionnement, utile pour les
+	commandes et le suivi des contacts.
+	
+	\begin{lstlisting}[style=sql]
+		SELECT id_fournisseur, nom, adresse, telephone, email
+		FROM fournisseur
+		ORDER BY nom;
+	\end{lstlisting}
+	
+	\subsection{Les produits qui n'ont jamais été vendus}
+	
+	Cette requête détecte les produits invendus, afin d'ajuster le catalogue
+	ou de lancer des promotions.
+	
+	\begin{lstlisting}[style=sql]
+		SELECT p.id_produit, p.designation, p.quantite_stock
+		FROM produit p
+		LEFT JOIN ligne_vente lv ON p.id_produit = lv.id_produit
+		WHERE lv.id_produit IS NULL;
+	\end{lstlisting}
+	
+	\subsection{Les factures impayées ou partiellement payées}
+	
+	Cette requête identifie les créances à recouvrer, avec le montant déjà
+	payé et le reste à payer.
+	
+	\begin{lstlisting}[style=sql]
+		SELECT f.id_facture, f.numero_facture, f.montant_total, f.statut,
+		IFNULL(SUM(p.montant),0) AS total_paye,
+		f.montant_total - IFNULL(SUM(p.montant),0) AS reste_a_payer
+		FROM facture f
+		LEFT JOIN paiement p ON f.id_facture = p.id_facture
+		GROUP BY f.id_facture, f.numero_facture, f.montant_total, f.statut
+		HAVING reste_a_payer > 0;
+	\end{lstlisting}
+	
+	\subsection{Le montant total des paiements reçus}
+	
+	Cette requête donne l'encaissement global, indicateur de trésorerie
+	immédiat.
+	
+	\begin{lstlisting}[style=sql]
+		SELECT IFNULL(SUM(montant),0) AS total_paiements_recus
+		FROM paiement;
+	\end{lstlisting}
+	
+	\subsection{Les ventes réalisées entre deux dates}
+	
+	Cette requête permet les analyses périodiques (journalières, mensuelles,
+	trimestrielles) en filtrant sur une plage de dates.
+	
+	\begin{lstlisting}[style=sql]
+		SELECT v.id_vente, v.date_vente, c.nom AS client,
+		e.nom AS commercial,
+		SUM(lv.quantite * lv.prix_unitaire) AS montant
+		FROM vente v
+		JOIN client c ON v.id_client = c.id_client
+		JOIN employe e ON v.id_employe = e.id_employe
+		JOIN ligne_vente lv ON v.id_vente = lv.id_vente
+		WHERE v.date_vente BETWEEN '2024-01-01' AND '2024-02-29'
+		GROUP BY v.id_vente, v.date_vente, c.nom, e.nom
+		ORDER BY v.date_vente;
+	\end{lstlisting}
+	
+	\subsection{Le meilleur client selon le montant total}
+	
+	Cette requête identifie le client le plus rentable, cible prioritaire
+	pour les actions de fidélisation.
+	
+	\begin{lstlisting}[style=sql]
+		SELECT c.id_client, c.nom, c.prenom,
+		SUM(lv.quantite * lv.prix_unitaire) AS montant_total_achats
+		FROM client c
+		JOIN vente v ON c.id_client = v.id_client
+		JOIN ligne_vente lv ON v.id_vente = lv.id_vente
+		GROUP BY c.id_client, c.nom, c.prenom
+		ORDER BY montant_total_achats DESC
+		LIMIT 1;
+	\end{lstlisting}
+	
+	\subsection{Le chiffre d'affaires de chaque commercial}
+	
+	Cette requête détaille le chiffre d'affaires par commercial et par mois,
+	pour un suivi de performance périodique.
+	
+	\begin{lstlisting}[style=sql]
+		SELECT e.id_employe, e.nom, e.prenom,
+		DATE_FORMAT(v.date_vente,'%Y-%m') AS periode,
+		SUM(lv.quantite * lv.prix_unitaire) AS chiffre_affaires
+		FROM employe e
+		JOIN vente v ON e.id_employe = v.id_employe
+		JOIN ligne_vente lv ON v.id_vente = lv.id_vente
+		GROUP BY e.id_employe, e.nom, e.prenom, periode
+		ORDER BY e.id_employe, periode;
+	\end{lstlisting}
+	
+	\newpage
+	
+	%==================== 7. ADMINISTRATION ====================
+	\section{Administration et sécurisation}
+	
+	\subsection{Création des utilisateurs MySQL et privilèges}
+	
+	Ce script crée six utilisateurs MySQL, un par rôle métier, et leur
+	attribue uniquement les privilèges nécessaires à leur fonction
+	(principe du moindre privilège). L'administrateur dispose de tous les
+	droits ; le directeur général est en lecture seule.
+	
+	\begin{lstlisting}[style=sql,caption={Création des utilisateurs et attribution des privilèges}]
+		-- Administrateur
+		CREATE USER 'ab_admin'@'localhost'
+		IDENTIFIED BY 'Adm!n_AB2024#Str0ng';
+		GRANT ALL PRIVILEGES ON africa_business.*
+		TO 'ab_admin'@'localhost' WITH GRANT OPTION;
+		
+		-- Commercial
+		CREATE USER 'ab_commercial'@'localhost'
+		IDENTIFIED BY 'C0m_AB!2024';
+		GRANT SELECT, INSERT, UPDATE ON africa_business.client       TO 'ab_commercial'@'localhost';
+		GRANT SELECT, INSERT, UPDATE ON africa_business.vente        TO 'ab_commercial'@'localhost';
+		GRANT SELECT, INSERT, UPDATE ON africa_business.ligne_vente  TO 'ab_commercial'@'localhost';
+		GRANT SELECT, INSERT          ON africa_business.facture     TO 'ab_commercial'@'localhost';
+		GRANT SELECT                  ON africa_business.produit     TO 'ab_commercial'@'localhost';
+		
+		-- Magasinier
+		CREATE USER 'ab_magasinier'@'localhost'
+		IDENTIFIED BY 'M@g_AB!2024';
+		GRANT SELECT, INSERT, UPDATE ON africa_business.produit              TO 'ab_magasinier'@'localhost';
+		GRANT SELECT, INSERT, UPDATE ON africa_business.commande_fournisseur TO 'ab_magasinier'@'localhost';
+		GRANT SELECT, INSERT, UPDATE ON africa_business.ligne_commande       TO 'ab_magasinier'@'localhost';
+		GRANT SELECT                  ON africa_business.fournisseur         TO 'ab_magasinier'@'localhost';
+		
+		-- Comptable
+		CREATE USER 'ab_comptable'@'localhost'
+		IDENTIFIED BY 'Cpt_AB!2024';
+		GRANT SELECT, INSERT, UPDATE ON africa_business.facture      TO 'ab_comptable'@'localhost';
+		GRANT SELECT, INSERT, UPDATE ON africa_business.paiement     TO 'ab_comptable'@'localhost';
+		GRANT SELECT                 ON africa_business.vente        TO 'ab_comptable'@'localhost';
+		GRANT SELECT                 ON africa_business.ligne_vente  TO 'ab_comptable'@'localhost';
+		
+		-- RH
+		CREATE USER 'ab_rh'@'localhost'
+		IDENTIFIED BY 'Rh_AB!2024';
+		GRANT SELECT, INSERT, UPDATE ON africa_business.employe     TO 'ab_rh'@'localhost';
+		GRANT SELECT, INSERT, UPDATE ON africa_business.utilisateur TO 'ab_rh'@'localhost';
+		
+		-- DG (lecture seule)
+		CREATE USER 'ab_dg'@'localhost'
+		IDENTIFIED BY 'Dg_AB!2024';
+		GRANT SELECT ON africa_business.* TO 'ab_dg'@'localhost';
+		
+		FLUSH PRIVILEGES;
+	\end{lstlisting}
+	
+	\subsection{Sécurisation des comptes}
+	
+	Ce script renforce la sécurité des comptes : politique de mot de passe
+	robuste (longueur minimale, complexité), expiration périodique,
+	verrouillage après échecs répétés et limitation des connexions
+	simultanées. Certaines options (\texttt{FAILED\_LOGIN\_ATTEMPTS},
+	\texttt{PASSWORD\_LOCK\_TIME}) nécessitent MySQL 8.0.19 ou supérieur.
+	
+	\begin{lstlisting}[style=sql,caption={Politique de sécurité}]
+		SELECT VERSION();
+		INSTALL COMPONENT 'file://component_validate_password';
+		SELECT * FROM mysql.component WHERE component_urn LIKE '%validate_password%';
+		SET GLOBAL validate_password.policy = STRONG;
+		SET GLOBAL validate_password.length = 12;
+		ALTER USER 'ab_commercial'@'localhost' PASSWORD EXPIRE INTERVAL 90 DAY;
+		ALTER USER 'ab_comptable'@'localhost' PASSWORD EXPIRE INTERVAL 90 DAY;
+		ALTER USER 'ab_admin'@'localhost'
+		FAILED_LOGIN_ATTEMPTS 5
+		PASSWORD_LOCK_TIME 1;
+		ALTER USER 'ab_commercial'@'localhost' WITH MAX_USER_CONNECTIONS 2;
+	\end{lstlisting}
+	
+	\subsection{Sauvegarde complète}
+	
+	Cette commande réalise une sauvegarde complète de la base (structure,
+	données, routines, triggers, événements) dans un fichier horodaté. Elle
+	s'exécute dans le terminal, pas dans MySQL.
+	
+	\begin{lstlisting}[style=bash,caption={Sauvegarde complète de la base}]
+		mysqldump -u ab_admin -p \
+		--routines --triggers --events \
+		--single-transaction --quick \
+		--databases africa_business \
+		> /backup/africa_business_$(date +%Y%m%d_%H%M).sql
+	\end{lstlisting}
+	
+	\subsection{Restauration dans une base test}
+	
+	Cette procédure crée une base de test, y restaure la sauvegarde, puis
+	vérifie l'intégrité du contenu restauré. Elle s'exécute dans le terminal.
+	
+	\begin{lstlisting}[style=bash,caption={Restauration dans une base test}]
+		mysql -u root -p -e "CREATE DATABASE africa_business_test
+		CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+		
+		mysql -u root -p africa_business_test \
+		< /backup/africa_business_20240101_1200.sql
+		
+		mysql -u root -p africa_business_test -e \
+		"SHOW TABLES; SELECT COUNT(*) FROM client;"
+	\end{lstlisting}
+	
+	\subsection{Bonnes pratiques d'administration}
+	
+	\begin{itemize}[leftmargin=1.5em, itemsep=2pt, topsep=3pt]
+		\item sauvegarde quotidienne automatisée (cron) + copie hors site (NAS/cloud) ;
+		\item chiffrement des sauvegardes (gpg, openssl) ;
+		\item journalisation des connexions (\texttt{general\_log}, \texttt{audit\_log}) ;
+		\item principe du moindre privilège ;
+		\item tests de restauration mensuels ;
+		\item surveillance des alertes de stock via la vue \texttt{v\_alertes\_stock}.
+	\end{itemize}
+	
+	\newpage
+	
+	%==================== CONCLUSION ====================
+	\section*{Conclusion générale}
+	\addcontentsline{toc}{section}{Conclusion générale}
+	
+	Ce livrable a permis de concevoir et de déployer la base de données
+	relationnelle du dispositif de gestion d'AFRICA BUSINESS SARL. Le MCD a
+	formalisé les entités, attributs, associations et cardinalités issus du
+	Livrable 1. Le MLD a traduit ce modèle en un schéma relationnel normalisé.
+	Le MPD a fourni le script SQL complet, avec les types, contraintes,
+	index et moteurs adaptés. Le jeu de données de démonstration, les
+	triggers et les vues ont permis de valider le fonctionnement. Les dix
+	requêtes d'états de gestion exigées par le cahier des charges ont été
+	écrites et testées. Enfin, l'administration et la sécurisation de la base
+	ont été traitées : création des utilisateurs MySQL, attribution des
+	privilèges selon le principe du moindre privilège, sécurisation des
+	comptes, sauvegarde complète et restauration dans une base test.
+	
+	\begin{conclusionbox}
+		\textbf{\textcolor{primary}{Synthèse du Livrable 3.}}
+		\begin{itemize}[leftmargin=1.5em, itemsep=2pt, topsep=3pt]
+			\item \textbf{MCD} : 12 entités, 12 associations, cardinalités formalisées, vue graphique synthétique.
+			\item \textbf{MLD} : schéma relationnel normalisé (1FN, 2FN, 3FN).
+			\item \textbf{MPD} : script SQL complet, contraintes d'intégrité, index, moteurs, choix techniques justifiés.
+			\item \textbf{Jeu de données} : 6 services, 6 employés, 7 utilisateurs, 5 clients, 3 fournisseurs, 6 produits, 5 ventes, 5 factures, 4 paiements.
+			\item \textbf{Triggers et vues} : 4 triggers métier et 3 vues documentés.
+			\item \textbf{Requêtes} : les 10 requêtes d'états de gestion exigées par le cahier des charges.
+			\item \textbf{Administration} : 6 utilisateurs MySQL, privilèges différenciés, politique de sécurité, sauvegarde et restauration.
+		\end{itemize}
+	\end{conclusionbox}
+	
+	La base de données est désormais prête à être connectée à l'application
+	métier. Les étapes suivantes consistent à développer les interfaces
+	utilisateur, à connecter les modules métier à la base, à réaliser les
+	tests d'intégration, puis à mettre le dispositif en production avec une
+	maintenance préventive régulière.
+	
+\end{document}
